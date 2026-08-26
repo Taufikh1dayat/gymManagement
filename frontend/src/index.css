@@ -19,8 +19,8 @@
   }
 
   ::selection {
-    background-color: #ea580c;
-    color: #ffffff;
+    background-color: #d4af37;
+    color: #09090b;
   }
 
   h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
@@ -45,5 +45,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ea580c;
+  background: #d4af37;
 }

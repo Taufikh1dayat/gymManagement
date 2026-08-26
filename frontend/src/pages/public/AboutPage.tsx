@@ -5,7 +5,7 @@ import { Target, HeartHandshake, Dumbbell } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1">
@@ -59,7 +59,7 @@ export const AboutPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="p-8 border border-zinc-800 bg-zinc-900 rounded-lg space-y-3">
-                <div className="w-12 h-12 bg-orange-500/10 text-orange-500 rounded-lg flex items-center justify-center font-bold">
+                <div className="w-12 h-12 bg-gold-400/10 text-gold-400 rounded-lg flex items-center justify-center font-bold">
                   <Target className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Sains & Teknik Tepat</h3>
@@ -69,7 +69,7 @@ export const AboutPage: React.FC = () => {
               </div>
 
               <div className="p-8 border border-zinc-800 bg-zinc-900 rounded-lg space-y-3">
-                <div className="w-12 h-12 bg-orange-500/10 text-orange-500 rounded-lg flex items-center justify-center font-bold">
+                <div className="w-12 h-12 bg-gold-400/10 text-gold-400 rounded-lg flex items-center justify-center font-bold">
                   <Dumbbell className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Peralatan Premium</h3>
@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
               </div>
 
               <div className="p-8 border border-zinc-800 bg-zinc-900 rounded-lg space-y-3">
-                <div className="w-12 h-12 bg-orange-500/10 text-orange-500 rounded-lg flex items-center justify-center font-bold">
+                <div className="w-12 h-12 bg-gold-400/10 text-gold-400 rounded-lg flex items-center justify-center font-bold">
                   <HeartHandshake className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Komunitas Suportif</h3>

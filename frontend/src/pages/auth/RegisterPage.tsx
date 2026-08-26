@@ -40,7 +40,7 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row selection:bg-gold-400 selection:text-zinc-950">
       {/* Left Column */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-zinc-900 border-r border-zinc-800 p-12 flex-col justify-between overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -60,8 +60,8 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         <div className="relative z-10 max-w-md space-y-4">
-          <div className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-orange-600/30">
-            <Dumbbell className="h-7 w-7" />
+          <div className="w-12 h-12 bg-gold-400 text-zinc-950 rounded-lg flex items-center justify-center shadow-md shadow-gold-400/20">
+            <Dumbbell className="h-7 w-7 text-zinc-950" />
           </div>
           <h2 className="font-heading text-4xl font-bold uppercase text-white leading-tight">
             Daftar Keanggotaan Member
@@ -91,7 +91,7 @@ export const RegisterPage: React.FC = () => {
             </h1>
             <p className="text-sm text-zinc-400 mt-1">
               Sudah memiliki akun?{' '}
-              <Link to="/login" className="text-orange-400 font-semibold hover:underline">
+              <Link to="/login" className="text-gold-400 font-semibold hover:underline">
                 Masuk di sini
               </Link>
             </p>
@@ -114,7 +114,7 @@ export const RegisterPage: React.FC = () => {
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                 placeholder="Alexander Pratama"
-                className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
               />
             </div>
 
@@ -129,7 +129,7 @@ export const RegisterPage: React.FC = () => {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="alex@domain.com"
-                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export const RegisterPage: React.FC = () => {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="Minimal 6 karakter"
-                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
             </div>
@@ -159,7 +159,7 @@ export const RegisterPage: React.FC = () => {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="0812 0000 0000"
-                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
 
@@ -172,7 +172,7 @@ export const RegisterPage: React.FC = () => {
                   value={formData.emergencyContact}
                   onChange={(e) => setFormData({ ...formData, emergencyContact: e.target.value })}
                   placeholder="08561122 (Keluarga)"
-                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
             </div>
@@ -186,7 +186,7 @@ export const RegisterPage: React.FC = () => {
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                 placeholder="Jl. Sudirman No. 42, Jakarta Selatan"
-                className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                className="w-full bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
               />
             </div>
 
@@ -194,7 +194,7 @@ export const RegisterPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold rounded-lg shadow-md transition duration-150 flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded-lg shadow-md shadow-gold-400/20 transition duration-150 flex items-center justify-center space-x-2 disabled:opacity-50"
               >
                 <span>{loading ? 'Memproses Pendaftaran...' : 'Daftar Sekarang'}</span>
                 <ArrowRight className="h-4 w-4" />

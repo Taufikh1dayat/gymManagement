@@ -53,7 +53,7 @@ export const HomePage: React.FC = () => {
     },
     {
       id: '04',
-      name: 'Olympic Lifting: Clean & Jerk',
+      name: 'Olympic Barbell: Clean & Jerk',
       day: 'KAMIS',
       time: '18:00 — 19:15 WIB',
       coach: 'Coach Denny Kurniawan',
@@ -81,7 +81,7 @@ export const HomePage: React.FC = () => {
     : classes.filter((c) => c.day === selectedDay);
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1">
@@ -99,25 +99,25 @@ export const HomePage: React.FC = () => {
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-20 w-full">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-sm font-semibold mb-6">
-                <Sparkles className="h-4 w-4" />
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 text-sm font-semibold mb-6">
+                <Sparkles className="h-4 w-4 text-gold-400" />
                 <span>Pusat Kebugaran Premium & Performa Tinggi</span>
               </div>
 
               <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold uppercase text-white tracking-tight leading-tight">
                 TRAIN HARD.<br />
                 RECOVER WELL.<br />
-                <span className="text-orange-500">REPEAT.</span>
+                <span className="text-gold-400">REPEAT.</span>
               </h1>
 
               <p className="mt-6 text-base sm:text-xl text-zinc-300 leading-relaxed font-sans">
-                Fasilitas gym modern berstandar internasional dengan pelatih profesional bersertifikat, area angkat beban lengkap, dan fasilitas pemulihan sauna & cold plunge.
+                Fasilitas gym modern berstandar internasional dengan pelatih profesional bersertifikasi, area angkat beban lengkap, dan fasilitas pemulihan sauna & cold plunge.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   to="/pricing"
-                  className="px-8 py-4 bg-orange-600 hover:bg-orange-500 text-white font-bold text-base rounded-lg shadow-lg shadow-orange-600/30 transition flex items-center justify-center space-x-2"
+                  className="px-8 py-4 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold text-base rounded-lg shadow-lg shadow-gold-400/20 transition flex items-center justify-center space-x-2"
                 >
                   <span>Daftar Membership</span>
                   <ArrowRight className="h-5 w-5" />
@@ -134,7 +134,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* METRICS BANNER */}
-        <section className="border-b border-zinc-800 bg-zinc-900/70">
+        <section className="border-b border-zinc-800 bg-zinc-900/60">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800 text-center">
               <div className="pt-4 sm:pt-0">
@@ -150,7 +150,7 @@ export const HomePage: React.FC = () => {
                 <p className="text-sm text-zinc-400 mt-1 font-medium">Jadwal Kelas per Minggu</p>
               </div>
               <div className="pt-4 sm:pt-0">
-                <p className="font-heading text-3xl sm:text-4xl font-bold text-orange-500">Sauna & Spa</p>
+                <p className="font-heading text-3xl sm:text-4xl font-bold text-gold-400">Sauna & Spa</p>
                 <p className="text-sm text-zinc-400 mt-1 font-medium">Fasilitas Pemulihan Otot</p>
               </div>
             </div>
@@ -171,7 +171,7 @@ export const HomePage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="p-6 bg-zinc-900 rounded-lg border border-zinc-800 space-y-3">
-                <div className="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-lg bg-gold-400/10 text-gold-400 flex items-center justify-center font-bold">
                   <Dumbbell className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Angkat Beban & Rigs</h3>
@@ -181,7 +181,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="p-6 bg-zinc-900 rounded-lg border border-zinc-800 space-y-3">
-                <div className="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-lg bg-gold-400/10 text-gold-400 flex items-center justify-center font-bold">
                   <Flame className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Kardio & HIIT</h3>
@@ -191,7 +191,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="p-6 bg-zinc-900 rounded-lg border border-zinc-800 space-y-3">
-                <div className="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-lg bg-gold-400/10 text-gold-400 flex items-center justify-center font-bold">
                   <Award className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Personal Trainer</h3>
@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="p-6 bg-zinc-900 rounded-lg border border-zinc-800 space-y-3">
-                <div className="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-lg bg-gold-400/10 text-gold-400 flex items-center justify-center font-bold">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-white">Sauna & Recovery</h3>
@@ -228,7 +228,7 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/classes"
-                className="text-sm font-semibold text-orange-400 hover:text-orange-300 flex items-center space-x-1"
+                className="text-sm font-semibold text-gold-400 hover:text-gold-300 flex items-center space-x-1"
               >
                 <span>Lihat Seluruh Jadwal</span>
                 <ArrowRight className="h-4 w-4" />
@@ -243,7 +243,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => setSelectedDay(d)}
                   className={`px-4 py-2 text-sm font-semibold rounded-lg transition ${
                     selectedDay === d
-                      ? 'bg-orange-600 text-white shadow-md'
+                      ? 'bg-gold-400 text-zinc-950 font-bold shadow-md'
                       : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                   }`}
                 >
@@ -263,7 +263,7 @@ export const HomePage: React.FC = () => {
                   >
                     <div>
                       <div className="flex items-center space-x-3 text-xs font-semibold text-zinc-400 mb-1">
-                        <span className="text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded font-bold">
+                        <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">
                           {item.day}
                         </span>
                         <span>{item.time}</span>
@@ -290,7 +290,7 @@ export const HomePage: React.FC = () => {
                         className={`px-5 py-2 text-xs font-bold rounded-lg transition ${
                           isFull
                             ? 'bg-zinc-800 text-zinc-500 pointer-events-none'
-                            : 'bg-orange-600 hover:bg-orange-500 text-white shadow'
+                            : 'bg-gold-400 hover:bg-gold-300 text-zinc-950 shadow-md'
                         }`}
                       >
                         {isFull ? 'Penuh' : 'Booking Kelas'}
@@ -352,7 +352,7 @@ export const HomePage: React.FC = () => {
                       />
                     </div>
                     <div className="p-6 space-y-2">
-                      <span className="text-xs font-semibold text-orange-400 block">{coach.exp}</span>
+                      <span className="text-xs font-semibold text-gold-400 block">{coach.exp}</span>
                       <h3 className="font-heading text-2xl font-bold text-white">{coach.name}</h3>
                       <p className="text-sm font-medium text-zinc-300">{coach.role}</p>
                       <p className="text-xs text-zinc-400 pt-1">Spesialisasi: {coach.spec}</p>
@@ -362,7 +362,7 @@ export const HomePage: React.FC = () => {
                   <div className="p-6 pt-0">
                     <Link
                       to="/contact"
-                      className="w-full block text-center py-2.5 bg-zinc-800 hover:bg-orange-600 text-white text-sm font-semibold rounded-lg transition"
+                      className="w-full block text-center py-2.5 bg-zinc-800 hover:bg-gold-400 hover:text-zinc-950 text-white text-sm font-semibold rounded-lg transition"
                     >
                       Konsultasi Latihan
                     </Link>
@@ -397,9 +397,9 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <ul className="mt-6 space-y-3 text-sm text-zinc-300">
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Akses fasilitas gym tanpa batas 30 hari</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> 2x Sesi kelas grup per minggu</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Loker harian & shower room</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Akses fasilitas gym tanpa batas 30 hari</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> 2x Sesi kelas grup per minggu</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Loker harian & shower room</li>
                   </ul>
                 </div>
 
@@ -414,8 +414,8 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Silver (Popular) */}
-              <div className="p-8 bg-zinc-900 rounded-lg border-2 border-orange-500 flex flex-col justify-between relative shadow-xl shadow-orange-500/10">
-                <div className="absolute -top-3 right-6 bg-orange-600 text-white px-3 py-0.5 text-xs font-bold rounded">
+              <div className="p-8 bg-zinc-900 rounded-lg border-2 border-gold-400 flex flex-col justify-between relative shadow-xl shadow-gold-400/10">
+                <div className="absolute -top-3 right-6 bg-gold-400 text-zinc-950 px-3 py-0.5 text-xs font-bold rounded">
                   Paling Populer
                 </div>
 
@@ -428,17 +428,17 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <ul className="mt-6 space-y-3 text-sm text-zinc-200">
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Akses fasilitas gym tanpa batas 90 hari</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Akses semua kelas grup tanpa batas</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> 1x Sesi privat dengan Personal Trainer</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Akses fasilitas sauna & cold plunge</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Akses fasilitas gym tanpa batas 90 hari</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Akses semua kelas grup tanpa batas</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> 1x Sesi privat dengan Personal Trainer</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Akses fasilitas sauna & cold plunge</li>
                   </ul>
                 </div>
 
                 <div className="mt-8">
                   <Link
                     to="/register"
-                    className="w-full block text-center py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-lg shadow-lg shadow-orange-600/30 transition text-sm"
+                    className="w-full block text-center py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold rounded-lg shadow-md shadow-gold-400/20 transition text-sm"
                   >
                     Daftar Silver
                   </Link>
@@ -456,10 +456,10 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <ul className="mt-6 space-y-3 text-sm text-zinc-300">
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Akses gym 24/7 selama 365 hari</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> 5x Sesi privat Personal Trainer</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Loker tetap & merchandise eksklusif</li>
-                    <li className="flex items-center"><Check className="h-4 w-4 text-orange-500 mr-2 flex-shrink-0" /> Bebas cuti membership (freeze) 45 hari</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Akses gym 24/7 selama 365 hari</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> 5x Sesi privat Personal Trainer</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Loker pribadi & merchandise eksklusif</li>
+                    <li className="flex items-center"><Check className="h-4 w-4 text-gold-400 mr-2 flex-shrink-0" /> Bebas cuti membership (freeze) 45 hari</li>
                   </ul>
                 </div>
 
@@ -488,7 +488,7 @@ export const HomePage: React.FC = () => {
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 to="/pricing"
-                className="px-8 py-4 bg-orange-600 hover:bg-orange-500 text-white font-bold text-base rounded-lg shadow-lg shadow-orange-600/30 transition"
+                className="px-8 py-4 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold text-base rounded-lg shadow-md shadow-gold-400/20 transition"
               >
                 Pilih Paket Membership
               </Link>

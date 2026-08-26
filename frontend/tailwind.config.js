@@ -14,18 +14,18 @@ export default {
     },
     extend: {
       colors: {
-        brand: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-          accent: '#ff4500',
+        gold: {
+          50: '#fcfaf2',
+          100: '#f6f1df',
+          200: '#ede1be',
+          300: '#dfca93',
+          400: '#d4af37', // Luxurious Champagne Gold
+          500: '#c29b2b',
+          600: '#a77f22',
+          700: '#855f1e',
+          800: '#6f4e1f',
+          900: '#5e421e',
+          950: '#36240d',
         },
       },
     },

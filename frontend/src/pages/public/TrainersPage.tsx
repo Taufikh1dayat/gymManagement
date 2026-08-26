@@ -35,7 +35,7 @@ export const TrainersPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1 py-20">
@@ -64,7 +64,7 @@ export const TrainersPage: React.FC = () => {
                 </div>
 
                 <div className="lg:col-span-8 space-y-4">
-                  <span className="text-xs font-bold text-orange-400 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-gold-400 uppercase tracking-wider block">
                     {c.cert}
                   </span>
                   <h3 className="font-heading text-3xl font-bold text-white">
@@ -74,7 +74,7 @@ export const TrainersPage: React.FC = () => {
                     {c.role} • {c.experience}
                   </p>
 
-                  <blockquote className="p-4 border-l-2 border-orange-500 bg-zinc-950 rounded-r text-sm text-zinc-200 italic leading-relaxed">
+                  <blockquote className="p-4 border-l-2 border-gold-400 bg-zinc-950 rounded-r text-sm text-zinc-200 italic leading-relaxed">
                     {c.philosophy}
                   </blockquote>
 
@@ -97,7 +97,7 @@ export const TrainersPage: React.FC = () => {
                   <div className="pt-4 border-t border-zinc-800">
                     <Link
                       to="/contact"
-                      className="inline-block px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-sm font-bold shadow-md transition"
+                      className="inline-block px-6 py-2.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 rounded-lg text-sm font-bold shadow-md transition"
                     >
                       Konsultasi Sesi Privat
                     </Link>

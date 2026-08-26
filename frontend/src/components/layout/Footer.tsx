@@ -10,11 +10,11 @@ export const Footer: React.FC = () => {
           {/* Col 1 */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-orange-600 rounded flex items-center justify-center text-white font-bold">
-                <Dumbbell className="h-5 w-5" />
+              <div className="w-8 h-8 bg-gold-400 rounded flex items-center justify-center text-zinc-950 font-bold">
+                <Dumbbell className="h-5 w-5 text-zinc-950" />
               </div>
               <span className="font-heading font-bold text-xl text-white">
-                KINETIC<span className="text-orange-500">.</span>
+                KINETIC<span className="text-gold-400">.</span>
               </span>
             </div>
             <p className="text-sm text-zinc-400 leading-relaxed font-sans">
@@ -28,11 +28,11 @@ export const Footer: React.FC = () => {
               Navigasi
             </h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/about" className="hover:text-white transition">Tentang Kami</Link></li>
-              <li><Link to="/classes" className="hover:text-white transition">Jadwal Kelas</Link></li>
-              <li><Link to="/trainers" className="hover:text-white transition">Personal Trainer</Link></li>
-              <li><Link to="/facilities" className="hover:text-white transition">Fasilitas Gym</Link></li>
-              <li><Link to="/pricing" className="hover:text-white transition">Paket Membership</Link></li>
+              <li><Link to="/about" className="hover:text-gold-400 transition">Tentang Kami</Link></li>
+              <li><Link to="/classes" className="hover:text-gold-400 transition">Jadwal Kelas</Link></li>
+              <li><Link to="/trainers" className="hover:text-gold-400 transition">Personal Trainer</Link></li>
+              <li><Link to="/facilities" className="hover:text-gold-400 transition">Fasilitas Gym</Link></li>
+              <li><Link to="/pricing" className="hover:text-gold-400 transition">Paket Membership</Link></li>
             </ul>
           </div>
 
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-1 text-sm text-zinc-300">
               <p>Senin — Jumat: 05:30 — 23:00 WIB</p>
               <p>Sabtu — Minggu: 06:30 — 21:00 WIB</p>
-              <p className="text-xs text-orange-400 pt-1">Sauna & recovery buka sepanjang jam operasional</p>
+              <p className="text-xs text-gold-400 pt-1">Sauna & recovery buka sepanjang jam operasional</p>
             </div>
           </div>
 
@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-10 pt-6 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} Kinetic Athletic Club. Hak cipta dilindungi.</p>
-          <p>Kebugaran & Performa Tinggi</p>
+          <p className="text-gold-400/80">Kebugaran & Performa Tinggi</p>
         </div>
       </div>
     </footer>

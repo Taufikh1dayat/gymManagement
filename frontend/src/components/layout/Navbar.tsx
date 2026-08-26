@@ -44,11 +44,11 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-orange-600/30 group-hover:scale-105 transition-transform">
-              <Dumbbell className="h-6 w-6" />
+            <div className="w-10 h-10 bg-gold-400 text-zinc-950 rounded-lg flex items-center justify-center font-bold shadow-md shadow-gold-400/20 transition-transform group-hover:scale-105">
+              <Dumbbell className="h-6 w-6 text-zinc-950" />
             </div>
             <span className="font-heading font-bold text-2xl tracking-tight text-white">
-              KINETIC<span className="text-orange-500">.</span>
+              KINETIC<span className="text-gold-400">.</span>
             </span>
           </Link>
 
@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
                   to={item.path}
                   className={`transition-colors py-1 ${
                     active
-                      ? 'text-orange-500 font-bold border-b-2 border-orange-500'
+                      ? 'text-gold-400 font-bold border-b-2 border-gold-400'
                       : 'text-zinc-300 hover:text-white'
                   }`}
                 >
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
                   to={getDashboardLink()}
                   className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg border border-zinc-700 text-sm font-semibold transition flex items-center space-x-2"
                 >
-                  <span className="w-2 h-2 rounded-full bg-orange-500"></span>
+                  <span className="w-2 h-2 rounded-full bg-gold-400"></span>
                   <span>Dashboard {user.role}</span>
                 </Link>
                 <button
@@ -101,7 +101,7 @@ export const Navbar: React.FC = () => {
                 </Link>
                 <Link
                   to="/pricing"
-                  className="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold rounded-lg shadow-lg shadow-orange-600/25 transition"
+                  className="px-5 py-2.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded-lg shadow-md shadow-gold-400/20 transition"
                 >
                   Daftar Member
                 </Link>
@@ -130,7 +130,7 @@ export const Navbar: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 onClick={() => setIsOpen(false)}
-                className="block text-base font-medium text-zinc-200 hover:text-orange-500 py-2 border-b border-zinc-900"
+                className="block text-base font-medium text-zinc-200 hover:text-gold-400 py-2 border-b border-zinc-900"
               >
                 {item.label}
               </Link>
@@ -143,7 +143,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to={getDashboardLink()}
                   onClick={() => setIsOpen(false)}
-                  className="w-full block text-center py-3 bg-orange-600 text-white font-bold rounded-lg text-sm"
+                  className="w-full block text-center py-3 bg-gold-400 text-zinc-950 font-bold rounded-lg text-sm"
                 >
                   Dashboard ({user.role})
                 </Link>
@@ -169,7 +169,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/pricing"
                   onClick={() => setIsOpen(false)}
-                  className="py-3 text-center bg-orange-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-orange-600/30"
+                  className="py-3 text-center bg-gold-400 text-zinc-950 font-bold rounded-lg text-sm shadow-md shadow-gold-400/20"
                 >
                   Daftar Member
                 </Link>

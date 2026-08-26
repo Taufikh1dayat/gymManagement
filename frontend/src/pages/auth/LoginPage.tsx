@@ -61,7 +61,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col lg:flex-row selection:bg-gold-400 selection:text-zinc-950">
       {/* Left Column */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-zinc-900 border-r border-zinc-800 p-12 flex-col justify-between overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -81,8 +81,8 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <div className="relative z-10 max-w-md space-y-4">
-          <div className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-orange-600/30">
-            <Dumbbell className="h-7 w-7" />
+          <div className="w-12 h-12 bg-gold-400 text-zinc-950 rounded-lg flex items-center justify-center shadow-md shadow-gold-400/20">
+            <Dumbbell className="h-7 w-7 text-zinc-950" />
           </div>
           <h2 className="font-heading text-4xl font-bold uppercase text-white leading-tight">
             Portal Digital Member & Admin
@@ -112,7 +112,7 @@ export const LoginPage: React.FC = () => {
             </h1>
             <p className="text-sm text-zinc-400 mt-1">
               Belum punya akun?{' '}
-              <Link to="/register" className="text-orange-400 font-semibold hover:underline">
+              <Link to="/register" className="text-gold-400 font-semibold hover:underline">
                 Daftar member baru
               </Link>
             </p>
@@ -139,7 +139,7 @@ export const LoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@gym.com"
-                  className="w-full bg-zinc-900 border border-zinc-700 pl-10 pr-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 pl-10 pr-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ export const LoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-zinc-900 border border-zinc-700 pl-10 pr-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                  className="w-full bg-zinc-900 border border-zinc-700 pl-10 pr-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold rounded-lg shadow-md transition duration-150 flex items-center justify-center space-x-2 disabled:opacity-50"
+              className="w-full py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded-lg shadow-md shadow-gold-400/20 transition duration-150 flex items-center justify-center space-x-2 disabled:opacity-50"
             >
               <span>{loading ? 'Memverifikasi...' : 'Masuk Sekarang'}</span>
               <ArrowRight className="h-4 w-4" />
@@ -182,16 +182,16 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fillDemo('admin@gym.com', 'admin123')}
-                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-orange-500 transition text-left"
+                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-gold-400 transition text-left"
               >
-                <strong className="text-orange-400 block">Admin</strong>
+                <strong className="text-gold-400 block">Admin</strong>
                 <span className="text-xs text-zinc-400">admin@gym.com</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fillDemo('staff@gym.com', 'staff123')}
-                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-blue-500 transition text-left"
+                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-blue-400 transition text-left"
               >
                 <strong className="text-blue-400 block">Staff / Resepsionis</strong>
                 <span className="text-xs text-zinc-400">staff@gym.com</span>
@@ -200,7 +200,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fillDemo('trainer1@gym.com', 'trainer123')}
-                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-emerald-500 transition text-left"
+                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-emerald-400 transition text-left"
               >
                 <strong className="text-emerald-400 block">Trainer</strong>
                 <span className="text-xs text-zinc-400">trainer1@gym.com</span>
@@ -209,7 +209,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fillDemo('member@gym.com', 'member123')}
-                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-purple-500 transition text-left"
+                className="p-3 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-purple-400 transition text-left"
               >
                 <strong className="text-purple-400 block">Member Gym</strong>
                 <span className="text-xs text-zinc-400">member@gym.com</span>

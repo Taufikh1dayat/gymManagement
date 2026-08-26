@@ -27,7 +27,7 @@ export const AdminDashboard: React.FC = () => {
 
           <div className="p-6">
             <span className="text-zinc-400 block text-xs font-semibold uppercase">KETERISIAN LANTAI GYM</span>
-            <span className="font-heading text-3xl sm:text-4xl font-bold text-orange-500 block mt-2">38%</span>
+            <span className="font-heading text-3xl sm:text-4xl font-bold text-gold-400 block mt-2">38%</span>
             <span className="text-zinc-300 text-xs block mt-1">76 Member Sedang Latihan</span>
           </div>
 
@@ -49,7 +49,7 @@ export const AdminDashboard: React.FC = () => {
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">Perlu tindak lanjut perpanjangan paket.</p>
               </div>
-              <span className="text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded">4 Member</span>
+              <span className="text-xs font-bold text-gold-400 bg-gold-400/10 px-2.5 py-1 rounded">4 Member</span>
             </div>
 
             <div className="space-y-3 text-sm">
@@ -64,7 +64,7 @@ export const AdminDashboard: React.FC = () => {
                     <p className="font-bold text-white">{item.name}</p>
                     <p className="text-xs text-zinc-400">{item.plan} • {item.expires}</p>
                   </div>
-                  <span className="text-xs text-orange-400 font-semibold">
+                  <span className="text-xs text-gold-400 font-semibold">
                     {item.status}
                   </span>
                 </div>
@@ -124,9 +124,9 @@ export const AdminDashboard: React.FC = () => {
               <p className="text-zinc-400 text-xs">Rata-rata 12 dari 15 Peserta</p>
             </div>
 
-            <div className="p-6 border border-orange-500/50 bg-zinc-950 rounded-lg space-y-1">
-              <span className="text-orange-400 text-xs font-semibold uppercase">Fat Burning HIIT</span>
-              <p className="font-heading text-2xl font-bold text-orange-400">100% Penuh</p>
+            <div className="p-6 border border-gold-400/50 bg-zinc-950 rounded-lg space-y-1">
+              <span className="text-gold-400 text-xs font-semibold uppercase">Fat Burning HIIT</span>
+              <p className="font-heading text-2xl font-bold text-gold-400">100% Penuh</p>
               <p className="text-zinc-300 text-xs">Konsisten 25 dari 25 Peserta</p>
             </div>
 

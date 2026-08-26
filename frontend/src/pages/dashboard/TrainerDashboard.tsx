@@ -14,7 +14,7 @@ export const TrainerDashboard: React.FC = () => {
         {/* BANNER UTAMA */}
         <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
-            <span className="text-xs text-orange-400 font-bold uppercase tracking-wider block mb-1">
+            <span className="text-xs text-gold-400 font-bold uppercase tracking-wider block mb-1">
               PELATIH: {user?.trainer?.specialization || 'STRENGTH & BIOMECHANICS'}
             </span>
             <h2 className="font-heading text-3xl font-bold uppercase text-white">
@@ -34,10 +34,10 @@ export const TrainerDashboard: React.FC = () => {
         {/* DAFTAR KELAS HARI INI */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Sesi 01 */}
-          <div className="border-2 border-orange-500 bg-zinc-900 rounded-lg p-8 space-y-6 shadow-lg shadow-orange-500/10">
+          <div className="border-2 border-gold-400 bg-zinc-900 rounded-lg p-8 space-y-6 shadow-xl shadow-gold-400/10">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-xs text-orange-400 font-bold block">SESI 01 // HARI INI 19:00 WIB</span>
+                <span className="text-xs text-gold-400 font-bold block">SESI 01 // HARI INI 19:00 WIB</span>
                 <h3 className="font-heading text-2xl font-bold text-white mt-1">
                   Power Hypertrophy & Strength
                 </h3>

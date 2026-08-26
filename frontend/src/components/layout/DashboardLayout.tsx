@@ -53,23 +53,23 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
   const navLinks = getNavLinks();
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-gold-400 selection:text-zinc-950">
       {/* Top Bar */}
       <div className="bg-zinc-900 border-b border-zinc-800 px-6 py-3 flex items-center justify-between text-sm">
         <div className="flex items-center space-x-4">
           <span className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
-            <span className="text-zinc-200 font-bold">KINETIC SYSTEM</span>
+            <span className="w-2.5 h-2.5 bg-gold-400 rounded-full"></span>
+            <span className="text-white font-bold">KINETIC OS</span>
           </span>
           <span className="text-zinc-700 hidden sm:inline">|</span>
           <span className="hidden sm:inline text-zinc-300">
-            Peran: <strong className="text-orange-400">{user?.role}</strong>
+            Peran: <strong className="text-gold-400 font-semibold">[{user?.role}]</strong>
           </span>
         </div>
 
         <div className="flex items-center space-x-4">
           <span className="text-zinc-400">Akun: <strong className="text-zinc-200">{user?.email}</strong></span>
-          <Link to="/" className="text-orange-400 hover:text-orange-300 font-semibold hidden sm:inline">
+          <Link to="/" className="text-gold-400 hover:text-gold-300 font-semibold hidden sm:inline underline">
             Website Publik
           </Link>
         </div>
@@ -81,11 +81,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
           <div className="space-y-6">
             {/* Brand */}
             <Link to="/" className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-orange-600 rounded flex items-center justify-center text-white">
-                <Dumbbell className="h-5 w-5" />
+              <div className="w-8 h-8 bg-gold-400 rounded flex items-center justify-center text-zinc-950">
+                <Dumbbell className="h-5 w-5 text-zinc-950" />
               </div>
               <span className="font-heading font-bold text-xl text-white">
-                KINETIC<span className="text-orange-500">.</span>
+                KINETIC<span className="text-gold-400">.</span>
               </span>
             </Link>
 
@@ -111,7 +111,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
                     to={item.path}
                     className={`w-full block px-3 py-2.5 text-sm font-semibold rounded-lg transition ${
                       isActive
-                        ? 'bg-orange-600 text-white shadow-md'
+                        ? 'bg-gold-400 text-zinc-950 font-bold shadow-md'
                         : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
                     }`}
                   >

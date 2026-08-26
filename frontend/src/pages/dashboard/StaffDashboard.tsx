@@ -36,7 +36,7 @@ export const StaffDashboard: React.FC = () => {
     >
       <div className="space-y-8 max-w-5xl">
         {/* SCANNER TERMINAL */}
-        <div className="border-2 border-orange-500 rounded-lg p-8 bg-zinc-900 shadow-xl shadow-orange-500/10 space-y-6">
+        <div className="border-2 border-gold-400 rounded-lg p-8 bg-zinc-900 shadow-xl shadow-gold-400/10 space-y-6">
           <div className="flex justify-between items-center">
             <div>
               <h2 className="font-heading text-2xl font-bold text-white">
@@ -55,11 +55,11 @@ export const StaffDashboard: React.FC = () => {
               value={memberIdQuery}
               onChange={(e) => setMemberIdQuery(e.target.value)}
               placeholder="Contoh: member@gym.com atau Scan Barcode ID..."
-              className="flex-1 bg-zinc-950 border border-zinc-700 px-4 py-3.5 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition placeholder-zinc-500"
+              className="flex-1 bg-zinc-950 border border-zinc-700 px-4 py-3.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition placeholder-zinc-500"
             />
             <button
               type="submit"
-              className="px-8 py-3.5 bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold rounded-lg shadow transition"
+              className="px-8 py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded-lg shadow transition"
             >
               Verifikasi Masuk
             </button>

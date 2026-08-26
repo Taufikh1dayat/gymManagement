@@ -16,10 +16,10 @@ export const MemberDashboard: React.FC = () => {
         {/* TOP ROW: KARTU DIGITAL & STATS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Kartu Member Digital */}
-          <div className="lg:col-span-7 border-2 border-orange-500 rounded-lg p-8 bg-zinc-900 flex flex-col justify-between relative shadow-xl shadow-orange-500/10">
+          <div className="lg:col-span-7 border-2 border-gold-400 rounded-lg p-8 bg-zinc-900 flex flex-col justify-between relative shadow-xl shadow-gold-400/10">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-xs font-bold text-orange-400 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-gold-400 uppercase tracking-wider block">
                   KARTU AKSES GYM DIGITAL
                 </span>
                 <h2 className="font-heading text-3xl font-bold uppercase text-white mt-1">
@@ -47,7 +47,7 @@ export const MemberDashboard: React.FC = () => {
               <div className="text-left sm:text-right space-y-1">
                 <span className="text-xs text-zinc-400 block font-medium">BERLAKU HINGGA</span>
                 <span className="text-white font-bold text-base">28 Maret 2026</span>
-                <span className="text-orange-400 block text-xs font-bold">(Sisa 24 Hari Lagi)</span>
+                <span className="text-gold-400 block text-xs font-bold">(Sisa 24 Hari Lagi)</span>
               </div>
             </div>
 
@@ -59,7 +59,7 @@ export const MemberDashboard: React.FC = () => {
 
               <Link
                 to="/pricing"
-                className="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-lg shadow transition text-center"
+                className="px-5 py-2.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold rounded-lg shadow transition text-center"
               >
                 Perpanjang / Upgrade Paket
               </Link>
@@ -68,7 +68,7 @@ export const MemberDashboard: React.FC = () => {
 
           {/* Ringkasan Performa */}
           <div className="lg:col-span-5 border border-zinc-800 p-8 bg-zinc-900 rounded-lg flex flex-col justify-between space-y-6">
-            <span className="text-sm font-bold text-orange-400 uppercase tracking-wider block">
+            <span className="text-sm font-bold text-gold-400 uppercase tracking-wider block">
               Aktivitas Latihan Bulan Ini
             </span>
 
@@ -85,7 +85,7 @@ export const MemberDashboard: React.FC = () => {
 
               <div className="flex justify-between items-baseline">
                 <span className="text-zinc-300">Rutin Latihan Beruntun</span>
-                <span className="font-heading text-2xl font-bold text-orange-400">4 Hari Beruntun 🔥</span>
+                <span className="font-heading text-2xl font-bold text-gold-400">4 Hari Beruntun 🔥</span>
               </div>
             </div>
 
@@ -107,7 +107,7 @@ export const MemberDashboard: React.FC = () => {
 
             <Link
               to="/classes"
-              className="text-sm font-semibold text-orange-400 hover:text-orange-300 flex items-center space-x-1"
+              className="text-sm font-semibold text-gold-400 hover:text-gold-300 flex items-center space-x-1"
             >
               <span>Booking Kelas Lain</span>
               <ArrowRight className="h-4 w-4" />
@@ -118,7 +118,7 @@ export const MemberDashboard: React.FC = () => {
             <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center space-x-3 text-xs font-semibold text-zinc-400">
-                  <span className="text-orange-400 font-bold">SENIN</span>
+                  <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">SENIN</span>
                   <span>•</span>
                   <span>19:00 — 20:30 WIB</span>
                   <span>•</span>

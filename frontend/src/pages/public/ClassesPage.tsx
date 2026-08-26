@@ -88,7 +88,7 @@ export const ClassesPage: React.FC = () => {
     : classes.filter((c) => c.day === selectedDay);
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1 py-20">
@@ -110,7 +110,7 @@ export const ClassesPage: React.FC = () => {
                 onClick={() => setSelectedDay(d)}
                 className={`px-4 py-2 font-semibold rounded-lg transition ${
                   selectedDay === d
-                    ? 'bg-orange-600 text-white shadow-md'
+                    ? 'bg-gold-400 text-zinc-950 font-bold shadow-md'
                     : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                 }`}
               >
@@ -130,7 +130,7 @@ export const ClassesPage: React.FC = () => {
                 >
                   <div className="space-y-2 max-w-2xl">
                     <div className="flex items-center space-x-3 text-xs font-semibold text-zinc-400">
-                      <span className="text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded font-bold">
+                      <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">
                         {item.day}
                       </span>
                       <span>{item.time}</span>
@@ -161,7 +161,7 @@ export const ClassesPage: React.FC = () => {
                       className={`px-6 py-2.5 rounded-lg text-sm font-bold transition ${
                         isFull
                           ? 'bg-zinc-800 text-zinc-500 pointer-events-none'
-                          : 'bg-orange-600 hover:bg-orange-500 text-white shadow-md'
+                          : 'bg-gold-400 hover:bg-gold-300 text-zinc-950 shadow-md'
                       }`}
                     >
                       {isFull ? 'Penuh' : 'Booking Kelas'}

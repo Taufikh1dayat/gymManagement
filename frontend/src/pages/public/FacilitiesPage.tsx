@@ -31,7 +31,7 @@ export const FacilitiesPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1 py-20">

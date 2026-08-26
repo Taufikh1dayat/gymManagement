@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
       <Navbar />
 
       <main className="flex-1 py-20">
@@ -42,7 +42,7 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="border border-zinc-800 p-8 bg-zinc-900 rounded-lg space-y-6">
                 <div className="flex items-start space-x-3">
-                  <MapPin className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
+                  <MapPin className="h-5 w-5 text-gold-400 mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-bold text-white text-base">Lokasi Clubhouse</h4>
                     <p className="text-sm text-zinc-300 mt-1 leading-relaxed">
@@ -53,7 +53,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start space-x-3 border-t border-zinc-800 pt-6">
-                  <Clock className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
+                  <Clock className="h-5 w-5 text-gold-400 mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-bold text-white text-base">Jam Operasional</h4>
                     <p className="text-sm text-zinc-300 mt-1">Senin — Jumat: 05:30 — 23:00 WIB</p>
@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start space-x-3 border-t border-zinc-800 pt-6">
-                  <Phone className="h-5 w-5 text-orange-500 mt-1 flex-shrink-0" />
+                  <Phone className="h-5 w-5 text-gold-400 mt-1 flex-shrink-0" />
                   <div>
                     <h4 className="font-bold text-white text-base">Kontak Langsung</h4>
                     <p className="text-sm text-zinc-300 mt-1">Telepon: (021) 5500-890</p>
@@ -103,7 +103,7 @@ export const ContactPage: React.FC = () => {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Contoh: Alexander Pratama"
-                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                     />
                   </div>
 
@@ -118,7 +118,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="alexander@domain.com"
-                        className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                        className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                       />
                     </div>
                     <div>
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="0812 0000 0000"
-                        className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                        className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                       />
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export const ContactPage: React.FC = () => {
                     <select
                       value={formData.interest}
                       onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition"
+                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition"
                     >
                       <option value="MEMBERSHIP">Paket Membership Gym</option>
                       <option value="1ON1">Sesi Privat Personal Trainer</option>
@@ -161,13 +161,13 @@ export const ContactPage: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tuliskan pertanyaan atau preferensi jadwal kunjungan Anda..."
-                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-orange-500 transition resize-none"
+                      className="w-full bg-zinc-950 border border-zinc-700 px-4 py-3 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm rounded-lg shadow-md transition"
+                    className="w-full py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold text-sm rounded-lg shadow-md shadow-gold-400/20 transition"
                   >
                     Kirim Pesan
                   </button>
