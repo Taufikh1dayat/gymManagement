@@ -1,91 +1,85 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
+import { useAuth } from '../../contexts/AuthContext';
+import { GymService } from '../../services/gym.service';
+import { CheckCircle2, AlertCircle, RefreshCw, X } from 'lucide-react';
 
 export const ClassesPage: React.FC = () => {
   const [selectedDay, setSelectedDay] = useState<string>('ALL');
+  const [schedules, setSchedules] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [bookingId, setBookingId] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
-  const classes = [
-    {
-      id: '01',
-      name: 'Power Hypertrophy & Strength',
-      day: 'SENIN',
-      time: '19:00 — 20:30 WIB',
-      coach: 'Coach Budi Santoso',
-      location: 'Studio Utama (Lantai 2)',
-      slotsTaken: 12,
-      maxSlots: 15,
-      level: 'Menengah / Lanjutan',
-      desc: 'Latihan angkat beban terstruktur (Squat, Bench Press, Barbell Row) untuk membangun massa otot dan kekuatan inti.',
-    },
-    {
-      id: '02',
-      name: 'Fat Burning HIIT Interval',
-      day: 'SELASA',
-      time: '18:30 — 19:30 WIB',
-      coach: 'Coach Denny Kurniawan',
-      location: 'Studio Kardio & Turf',
-      slotsTaken: 22,
-      maxSlots: 25,
-      level: 'Semua Level',
-      desc: 'Sirkuit kardio intensitas tinggi yang terbukti membakar kalori maksimal dan memacu daya tahan tubuh.',
-    },
-    {
-      id: '03',
-      name: 'Vinyasa Flow & Mobility Yoga',
-      day: 'RABU',
-      time: '08:00 — 09:15 WIB',
-      coach: 'Coach Siti Rahma',
-      location: 'Studio Yoga (Lantai 3)',
-      slotsTaken: 14,
-      maxSlots: 20,
-      level: 'Semua Level',
-      desc: 'Kombinasi fleksibilitas, pernapasan, dan mobilitas sendi untuk meredakan kekakuan otot dan stres.',
-    },
-    {
-      id: '04',
-      name: 'Olympic Weightlifting: Clean & Jerk',
-      day: 'KAMIS',
-      time: '18:00 — 19:15 WIB',
-      coach: 'Coach Denny Kurniawan',
-      location: 'Olympic Barbell Deck',
-      slotsTaken: 8,
-      maxSlots: 10,
-      level: 'Lanjutan',
-      desc: 'Bedah teknik angkatan Clean & Jerk untuk meningkatkan daya ledak, koordinasi, dan kecepatan gerak.',
-    },
-    {
-      id: '05',
-      name: 'Cardio Plyometrics Workout',
-      day: 'JUMAT',
-      time: '19:00 — 20:00 WIB',
-      coach: 'Coach Budi Santoso',
-      location: 'Studio Kardio & Turf',
-      slotsTaken: 18,
-      maxSlots: 25,
-      level: 'Menengah',
-      desc: 'Kombinasi ergometer, sprint turf, dan plyometrics untuk ketahanan fisik optimal.',
-    },
-    {
-      id: '06',
-      name: 'Saturday Team Endurance',
-      day: 'SABTU',
-      time: '07:30 — 08:45 WIB',
-      coach: 'Coach Budi & Denny',
-      location: 'Studio Utama',
-      slotsTaken: 25,
-      maxSlots: 25,
-      level: 'Semua Level',
-      desc: 'Sesi latihan tim komunal di akhir pekan dengan target pembakaran lemak dan penguatan otot.',
-    },
-  ];
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const fetchSchedules = async () => {
+    try {
+      setLoading(true);
+      const data = await GymService.getSchedules();
+      setSchedules(data);
+    } catch (err: any) {
+      console.error('Failed to load class schedules:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSchedules();
+  }, []);
+
+  const handleBookClass = async (scheduleId: string) => {
+    if (!user) {
+      navigate('/login', { state: { from: { pathname: '/classes' } } });
+      return;
+    }
+
+    if (user.role !== 'MEMBER') {
+      setFeedback({
+        text: 'Hanya akun Member yang dapat melakukan booking sesi kelas.',
+        type: 'error',
+      });
+      return;
+    }
+
+    try {
+      setBookingId(scheduleId);
+      const res = await GymService.bookClass(scheduleId);
+      setFeedback({
+        text: res.message || 'Sesi kelas berhasil dibooking! Silakan cek kartu dashboard Anda.',
+        type: 'success',
+      });
+      await fetchSchedules();
+    } catch (err: any) {
+      setFeedback({
+        text: err.response?.data?.message || 'Gagal booking kelas. Pastikan membership Anda aktif.',
+        type: 'error',
+      });
+    } finally {
+      setBookingId(null);
+      setTimeout(() => setFeedback(null), 5000);
+    }
+  };
+
+  const dayMap: Record<string, string> = {
+    MONDAY: 'SENIN',
+    TUESDAY: 'SELASA',
+    WEDNESDAY: 'RABU',
+    THURSDAY: 'KAMIS',
+    FRIDAY: 'JUMAT',
+    SATURDAY: 'SABTU',
+    SUNDAY: 'MINGGU',
+  };
 
   const days = ['ALL', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
 
-  const filteredClasses = selectedDay === 'ALL'
-    ? classes
-    : classes.filter((c) => c.day === selectedDay);
+  const filteredSchedules = selectedDay === 'ALL'
+    ? schedules
+    : schedules.filter((s) => dayMap[s.dayOfWeek] === selectedDay);
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-gold-400 selection:text-zinc-950">
@@ -101,6 +95,27 @@ export const ClassesPage: React.FC = () => {
               Semua kelas dipimpin oleh pelatih berpengalaman dengan kapasitas peserta terkontrol untuk menjaga kenyamanan latihan.
             </p>
           </div>
+
+          {/* Feedback Alert */}
+          {feedback && (
+            <div className={`p-4 mb-8 rounded-lg text-sm flex items-center justify-between ${
+              feedback.type === 'success'
+                ? 'bg-emerald-950/70 border border-emerald-500/50 text-emerald-300'
+                : 'bg-red-950/70 border border-red-500/50 text-red-300'
+            }`}>
+              <div className="flex items-center space-x-2">
+                {feedback.type === 'success' ? (
+                  <CheckCircle2 className="h-5 w-5 text-emerald-400 flex-shrink-0" />
+                ) : (
+                  <AlertCircle className="h-5 w-5 text-red-400 flex-shrink-0" />
+                )}
+                <span>{feedback.text}</span>
+              </div>
+              <button onClick={() => setFeedback(null)} className="text-zinc-400 hover:text-white">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
 
           {/* Day Filters */}
           <div className="flex items-center space-x-2 overflow-x-auto pb-4 mb-8 border-b border-zinc-800 text-sm">
@@ -121,55 +136,77 @@ export const ClassesPage: React.FC = () => {
 
           {/* Schedule List */}
           <div className="border border-zinc-800 divide-y divide-zinc-800 bg-zinc-900 rounded-lg overflow-hidden">
-            {filteredClasses.map((item) => {
-              const isFull = item.slotsTaken >= item.maxSlots;
-              return (
-                <div
-                  key={item.id}
-                  className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:bg-zinc-800/40 transition"
-                >
-                  <div className="space-y-2 max-w-2xl">
-                    <div className="flex items-center space-x-3 text-xs font-semibold text-zinc-400">
-                      <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">
-                        {item.day}
-                      </span>
-                      <span>{item.time}</span>
-                      <span>•</span>
-                      <span>{item.level}</span>
+            {loading ? (
+              <div className="p-12 text-center text-zinc-400 flex items-center justify-center space-x-2">
+                <RefreshCw className="h-5 w-5 animate-spin" />
+                <span>Memuat jadwal kelas...</span>
+              </div>
+            ) : filteredSchedules.length > 0 ? (
+              filteredSchedules.map((item) => {
+                const bookedCount = item._count?.bookings ?? 0;
+                const capacity = item.class?.capacity ?? 20;
+                const isFull = bookedCount >= capacity;
+                const idDay = dayMap[item.dayOfWeek] || item.dayOfWeek;
+
+                return (
+                  <div
+                    key={item.id}
+                    className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:bg-zinc-800/40 transition"
+                  >
+                    <div className="space-y-2 max-w-2xl">
+                      <div className="flex items-center space-x-3 text-xs font-semibold text-zinc-400">
+                        <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">
+                          {idDay}
+                        </span>
+                        <span>{item.startTime} — {item.endTime} WIB</span>
+                        <span>•</span>
+                        <span>Kapasitas: {capacity} Peserta</span>
+                      </div>
+
+                      <h3 className="font-heading text-2xl font-bold text-white">
+                        {item.class?.name}
+                      </h3>
+
+                      <p className="text-sm text-zinc-400 leading-relaxed font-sans">
+                        {item.class?.description || 'Latihan terstruktur untuk pembentukan fisik dan performa optimal.'}
+                      </p>
+
+                      <p className="text-xs text-zinc-400 pt-1 font-medium">
+                        Pelatih: <strong className="text-zinc-200">{item.trainer?.fullName}</strong> ({item.trainer?.specialization || 'Instruktur'})
+                      </p>
                     </div>
 
-                    <h3 className="font-heading text-2xl font-bold text-white">
-                      {item.name}
-                    </h3>
+                    <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between lg:justify-center gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-zinc-800">
+                      <span className={`text-xs font-bold ${isFull ? 'text-zinc-500' : 'text-emerald-400'}`}>
+                        {isFull ? 'Kelas Penuh' : `Kapasitas: ${bookedCount}/${capacity} Peserta`}
+                      </span>
 
-                    <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-                      {item.desc}
-                    </p>
-
-                    <p className="text-xs text-zinc-400 pt-1 font-medium">
-                      Pelatih: <strong className="text-zinc-200">{item.coach}</strong> | Lokasi: {item.location}
-                    </p>
+                      <button
+                        onClick={() => handleBookClass(item.id)}
+                        disabled={isFull || bookingId === item.id}
+                        className={`px-6 py-2.5 rounded-lg text-sm font-bold transition shadow-md ${
+                          isFull
+                            ? 'bg-zinc-800 text-zinc-500 pointer-events-none'
+                            : 'bg-gold-400 hover:bg-gold-300 text-zinc-950'
+                        }`}
+                      >
+                        {bookingId === item.id
+                          ? 'Memproses...'
+                          : isFull
+                          ? 'Penuh'
+                          : user
+                          ? 'Booking Kelas'
+                          : 'Masuk untuk Booking'}
+                      </button>
+                    </div>
                   </div>
-
-                  <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between lg:justify-center gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-zinc-800">
-                    <span className={`text-xs font-bold ${isFull ? 'text-zinc-500' : 'text-emerald-400'}`}>
-                      {isFull ? 'Kelas Penuh' : `Kapasitas: ${item.slotsTaken}/${item.maxSlots} Peserta`}
-                    </span>
-
-                    <Link
-                      to="/login"
-                      className={`px-6 py-2.5 rounded-lg text-sm font-bold transition ${
-                        isFull
-                          ? 'bg-zinc-800 text-zinc-500 pointer-events-none'
-                          : 'bg-gold-400 hover:bg-gold-300 text-zinc-950 shadow-md'
-                      }`}
-                    >
-                      {isFull ? 'Penuh' : 'Booking Kelas'}
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })
+            ) : (
+              <div className="p-12 text-center text-zinc-500 text-sm">
+                Tidak ada kelas yang dijadwalkan pada hari {selectedDay}.
+              </div>
+            )}
           </div>
         </div>
       </main>

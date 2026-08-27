@@ -1,5 +1,12 @@
 import { Router, Request, Response } from 'express';
 import authRoutes from './auth.routes';
+import memberRoutes from './member.routes';
+import membershipRoutes from './membership.routes';
+import paymentRoutes from './payment.routes';
+import attendanceRoutes from './attendance.routes';
+import trainerRoutes from './trainer.routes';
+import classRoutes from './class.routes';
+import dashboardRoutes from './dashboard.routes';
 import { successResponse } from '../utils/response.util';
 
 const router = Router();
@@ -13,23 +20,17 @@ router.get('/health', (_req: Request, res: Response) => {
   });
 });
 
-// Auth Routes
+// Resource Routes
 router.use('/auth', authRoutes);
-
-// Placeholder routes for remaining resources
-const placeholder = (resourceName: string) => (_req: Request, res: Response) => {
-  return successResponse(res, `${resourceName} endpoint ready (Phase 2 implementation)`);
-};
-
-router.use('/members', placeholder('Members'));
-router.use('/membership-plans', placeholder('Membership Plans'));
-router.use('/memberships', placeholder('Memberships'));
-router.use('/payments', placeholder('Payments'));
-router.use('/attendance', placeholder('Attendance'));
-router.use('/trainers', placeholder('Trainers'));
-router.use('/classes', placeholder('Classes'));
-router.use('/class-schedules', placeholder('Class Schedules'));
-router.use('/class-bookings', placeholder('Class Bookings'));
-router.use('/dashboard', placeholder('Dashboard'));
+router.use('/members', memberRoutes);
+router.use('/membership-plans', membershipRoutes);
+router.use('/memberships', membershipRoutes);
+router.use('/payments', paymentRoutes);
+router.use('/attendance', attendanceRoutes);
+router.use('/trainers', trainerRoutes);
+router.use('/classes', classRoutes);
+router.use('/class-schedules', classRoutes);
+router.use('/class-bookings', classRoutes);
+router.use('/dashboard', dashboardRoutes);
 
 export default router;
