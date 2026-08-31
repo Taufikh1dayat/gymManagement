@@ -11,6 +11,8 @@ export const MemberDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const [plans, setPlans] = useState<any[]>([]);
+  const [buyingPlanId, setBuyingPlanId] = useState<string | null>(null);
 
   const fetchDashboardData = async () => {
     try {
@@ -43,13 +45,30 @@ export const MemberDashboard: React.FC = () => {
     }
   };
 
+
+  const handleBuyPlan = async (planId: string) => {
+    const plan = plans.find((item) => item.id === planId);
+    if (!plan) return;
+    try {
+      setBuyingPlanId(planId);
+      const membership = await GymService.subscribePlan(planId);
+      await GymService.recordPayment(membership.id, Number(plan.price), 'CASH');
+      setMessage({ text: 'Membership berhasil dibeli/diperpanjang', type: 'success' });
+      await fetchDashboardData();
+    } catch (err: any) {
+      setMessage({ text: err.response?.data?.message || 'Gagal membeli paket membership', type: 'error' });
+    } finally {
+      setBuyingPlanId(null);
+      setTimeout(() => setMessage(null), 4000);
+    }
+  };
   const membership = data?.member?.membership;
   const isExpired = membership?.status === 'EXPIRED';
   const isActive = membership?.status === 'ACTIVE';
 
   return (
     <DashboardLayout
-      title="Kartu Member & Sesi Latihan"
+      title="Member Latihan"
       subtitle="Informasi status keanggotaan, jadwal kelas yang diikuti, dan riwayat absensi Anda."
     >
       <div className="space-y-8 max-w-7xl">
@@ -66,24 +85,49 @@ export const MemberDashboard: React.FC = () => {
           </div>
         )}
 
+
+        <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-4">
+          <div>
+            <h3 className="font-heading text-2xl font-semibold text-white">Beli / Perpanjang Membership</h3>
+            <p className="text-sm text-zinc-400 mt-1">Pilih paket aktif. Pembayaran demo dicatat tunai.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {plans.map((plan) => (
+              <div key={plan.id} className="p-5 border border-zinc-800 bg-zinc-950 rounded-lg space-y-3">
+                <div>
+                  <h4 className="font-heading text-lg font-semibold text-white">{plan.name}</h4>
+                  <p className="text-xs text-zinc-400">{plan.durationInDays} hari</p>
+                </div>
+                <p className="text-gold-400 font-semibold">Rp {Number(plan.price).toLocaleString('id-ID')}</p>
+                <button
+                  onClick={() => handleBuyPlan(plan.id)}
+                  disabled={buyingPlanId === plan.id}
+                  className="w-full px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded disabled:opacity-50"
+                >
+                  {buyingPlanId === plan.id ? 'Memproses...' : isActive ? 'Perpanjang Paket' : 'Beli Paket'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
         {/* TOP ROW: KARTU DIGITAL & STATS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Kartu Member Digital */}
-          <div className="lg:col-span-7 border-2 border-gold-400 rounded-lg p-8 bg-zinc-900 flex flex-col justify-between relative shadow-xl shadow-gold-400/10">
+          <div className="lg:col-span-7 border border-gold-400 rounded-lg p-8 bg-zinc-900 flex flex-col justify-between relative">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-xs font-bold text-gold-400 uppercase tracking-wider block">
-                  KARTU AKSES GYM DIGITAL
+                <span className="text-xs font-semibold text-gold-400 uppercase tracking-wider block">
+                  Kartu akses
                 </span>
-                <h2 className="font-heading text-3xl font-bold uppercase text-white mt-1">
+                <h2 className="font-heading text-3xl font-semibold text-white mt-1">
                   {membership ? membership.planName : 'Belum Ada Paket Aktif'}
                 </h2>
                 <p className="text-sm text-zinc-300 mt-1">
-                  Nama Member: <strong className="text-white">{data?.member?.fullName || user?.email.split('@')[0]}</strong>
+                  Nama: <strong className="text-white">{data?.member?.fullName || user?.email.split('@')[0]}</strong>
                 </p>
               </div>
 
-              <span className={`px-3 py-1 text-xs font-bold uppercase rounded ${
+              <span className={`px-3 py-1 text-xs font-semibold uppercase rounded ${
                 isActive
                   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                   : isExpired
@@ -97,19 +141,19 @@ export const MemberDashboard: React.FC = () => {
             {/* Scan ID & Masa Berlaku */}
             <div className="my-8 py-5 border-y border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs text-zinc-400 block font-medium">KODE BARCODE SCAN</span>
-                <span className="font-mono text-2xl font-bold text-white tracking-wider">
+                <span className="text-xs text-zinc-400 block font-medium">Kode check-in</span>
+                <span className="font-mono text-2xl font-semibold text-white tracking-wider">
                   {data?.member?.id ? `KNT-${data.member.id.substring(0, 8).toUpperCase()}` : 'KNT-9082-4112'}
                 </span>
               </div>
 
               <div className="text-left sm:text-right space-y-1">
-                <span className="text-xs text-zinc-400 block font-medium">BERLAKU HINGGA</span>
+                <span className="text-xs text-zinc-400 block font-medium">Berlaku hingga</span>
                 <span className="text-white font-bold text-base">
                   {membership?.endDate || 'Silakan pilih paket'}
                 </span>
                 {membership?.daysRemaining !== undefined && (
-                  <span className={`block text-xs font-bold ${isActive ? 'text-gold-400' : 'text-red-400'}`}>
+                  <span className={`block text-xs font-semibold ${isActive ? 'text-gold-400' : 'text-red-400'}`}>
                     {isActive ? `(Sisa ${membership.daysRemaining} Hari Lagi)` : '(Masa Aktif Habis)'}
                   </span>
                 )}
@@ -119,14 +163,14 @@ export const MemberDashboard: React.FC = () => {
             {/* Actions */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
               <span className="text-zinc-300">
-                Email Terdaftar: <strong className="text-white">{data?.member?.email || user?.email}</strong>
+                Email: <strong className="text-white">{data?.member?.email || user?.email}</strong>
               </span>
 
               <Link
                 to="/pricing"
                 className="px-5 py-2.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 font-bold rounded-lg shadow transition text-center"
               >
-                {isActive ? 'Perpanjang / Upgrade Paket' : 'Aktifkan Membership Sekarang'}
+                {isActive ? 'Perpanjang / Upgrade Paket' : 'Aktifkan Membership'}
               </Link>
             </div>
           </div>
@@ -135,7 +179,7 @@ export const MemberDashboard: React.FC = () => {
           <div className="lg:col-span-5 border border-zinc-800 p-8 bg-zinc-900 rounded-lg flex flex-col justify-between space-y-6">
             <div className="flex justify-between items-center">
               <span className="text-sm font-bold text-gold-400 uppercase tracking-wider block">
-                Aktivitas Latihan Bulan Ini
+                Aktivitas bulan ini
               </span>
               <button onClick={fetchDashboardData} className="text-zinc-400 hover:text-white" title="Refresh">
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -145,14 +189,14 @@ export const MemberDashboard: React.FC = () => {
             <div className="space-y-4 text-sm">
               <div className="flex justify-between items-baseline border-b border-zinc-800 pb-3">
                 <span className="text-zinc-300">Total Kunjungan Gym</span>
-                <span className="font-heading text-2xl font-bold text-white">
+                <span className="font-heading text-2xl font-semibold text-white">
                   {data?.stats?.monthVisits ?? 0} Kali
                 </span>
               </div>
 
               <div className="flex justify-between items-baseline border-b border-zinc-800 pb-3">
                 <span className="text-zinc-300">Kelas Terdaftar</span>
-                <span className="font-heading text-2xl font-bold text-white">
+                <span className="font-heading text-2xl font-semibold text-white">
                   {data?.stats?.activeClassesCount ?? 0} Sesi
                 </span>
               </div>
@@ -160,7 +204,7 @@ export const MemberDashboard: React.FC = () => {
               <div className="flex justify-between items-baseline">
                 <span className="text-zinc-300">Status Keanggotaan</span>
                 <span className="font-heading text-lg font-bold text-gold-400">
-                  {isActive ? 'Aktif & Terverifikasi ✓' : 'Perlu Aktivasi'}
+                  {isActive ? 'Aktif' : 'Perlu Aktivasi'}
                 </span>
               </div>
             </div>
@@ -175,7 +219,7 @@ export const MemberDashboard: React.FC = () => {
         <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-heading text-2xl font-bold text-white">
+              <h3 className="font-heading text-2xl font-semibold text-white">
                 Kelas yang Terdaftar
               </h3>
               <p className="text-sm text-zinc-400 mt-1">Jadwal sesi latihan terkonfirmasi yang akan Anda hadiri.</p>
@@ -185,7 +229,7 @@ export const MemberDashboard: React.FC = () => {
               to="/classes"
               className="text-sm font-semibold text-gold-400 hover:text-gold-300 flex items-center space-x-1"
             >
-              <span>Booking Kelas Lain</span>
+              <span>Booking Lain</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -199,12 +243,12 @@ export const MemberDashboard: React.FC = () => {
                       <span className="bg-gold-400/10 text-gold-400 border border-gold-400/20 px-2 py-0.5 rounded font-bold">
                         {booking.dayOfWeek}
                       </span>
-                      <span>•</span>
+                      <span>&middot;</span>
                       <span>{booking.time}</span>
-                      <span>•</span>
+                      <span>&middot;</span>
                       <span>Tanggal: {booking.bookingDate}</span>
                     </div>
-                    <h4 className="font-heading text-xl font-bold text-white">
+                    <h4 className="font-heading text-xl font-semibold text-white">
                       {booking.className}
                     </h4>
                     <p className="text-sm text-zinc-400">
@@ -213,7 +257,7 @@ export const MemberDashboard: React.FC = () => {
                   </div>
 
                   <div className="flex items-center space-x-3">
-                    <span className="px-3.5 py-1.5 text-xs font-bold text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 rounded-lg">
+                    <span className="px-3.5 py-1.5 text-xs font-semibold text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 rounded-lg">
                       Terkonfirmasi
                     </span>
                     <button
@@ -231,7 +275,7 @@ export const MemberDashboard: React.FC = () => {
                 <p>Belum ada sesi kelas yang Anda booking saat ini.</p>
                 <Link
                   to="/classes"
-                  className="inline-block px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-xs font-bold rounded-lg transition"
+                  className="inline-block px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-xs font-semibold rounded-lg transition"
                 >
                   Lihat Jadwal & Pesan Kelas
                 </Link>
@@ -243,7 +287,7 @@ export const MemberDashboard: React.FC = () => {
         {/* RIWAYAT PEMBAYARAN */}
         <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-6">
           <div>
-            <h3 className="font-heading text-2xl font-bold text-white">
+            <h3 className="font-heading text-2xl font-semibold text-white">
               Riwayat Pembayaran & Invoice
             </h3>
             <p className="text-sm text-zinc-400 mt-1">Daftar transaksi pembayaran membership Anda.</p>
@@ -265,13 +309,13 @@ export const MemberDashboard: React.FC = () => {
                 {data?.recentPayments && data.recentPayments.length > 0 ? (
                   data.recentPayments.map((pay: any) => (
                     <tr key={pay.id} className="hover:bg-zinc-800/40">
-                      <td className="py-4 font-mono font-bold text-white">
+                      <td className="py-4 font-mono font-semibold text-white">
                         INV-{pay.id.substring(0, 8).toUpperCase()}
                       </td>
                       <td className="py-4">{pay.planName}</td>
                       <td className="py-4 text-zinc-400">{pay.date}</td>
                       <td className="py-4 text-zinc-400">{pay.paymentMethod}</td>
-                      <td className="py-4 font-bold text-white text-right">{pay.amount}</td>
+                      <td className="py-4 font-semibold text-white text-right">{pay.amount}</td>
                       <td className="py-4 text-right">
                         <span className={`font-bold ${pay.status === 'PAID' ? 'text-emerald-400' : 'text-amber-400'}`}>
                           {pay.status === 'PAID' ? 'Lunas' : pay.status}

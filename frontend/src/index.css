@@ -4,28 +4,85 @@
 @tailwind components;
 @tailwind utilities;
 
-*, *::before, *::after {
+/* Hallmark - macrostructure: Workbench - theme: Midnight
+   genre: modern-minimal - accent: oklch(0.72 0.14 195)
+   brand: Raleway + zinc-950/900/gold - consistent across app pages */
+
+:root {
+  --color-paper: oklch(0.145 0.005 260);
+  --color-paper-2: oklch(0.185 0.005 260);
+  --color-ink: oklch(0.92 0.003 260);
+  --color-ink-2: oklch(0.65 0.005 260);
+  --color-rule: oklch(0.24 0.005 260);
+  --color-accent: oklch(0.72 0.14 195);
+  --color-focus: oklch(0.72 0.14 195);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 150ms;
+  --dur-panel: 200ms;
+}
+
+*,
+*::before,
+*::after {
   font-family: 'Raleway', sans-serif !important;
 }
 
 @layer base {
-  html, body {
-    background-color: #09090b;
-    color: #f4f4f5;
-    font-family: 'Raleway', sans-serif !important;
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  ::selection {
-    background-color: #d4af37;
-    color: #09090b;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-heading,
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
   }
 
-  h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
-    font-family: 'Raleway', sans-serif !important;
-    color: #ffffff;
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .dashboard-shell {
+    --card: bg-zinc-900 border-zinc-800;
+  }
+
+  .dashboard-shell [class*="shadow-gold"],
+  .dashboard-shell .shadow-xl,
+  .dashboard-shell .shadow-md {
+    box-shadow: none;
+  }
+
+  .dashboard-shell [class*="border-gold"] {
+    border-color: rgba(45, 212, 191, 0.4);
+  }
+
+  .dashboard-shell input,
+  .dashboard-shell select,
+  .dashboard-shell button,
+  .dashboard-shell a {
+    transition-duration: var(--dur-micro);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .dashboard-shell input:focus-visible,
+  .dashboard-shell select:focus-visible {
+    outline: none;
+    border-color: var(--color-focus);
   }
 }
 
@@ -36,14 +93,23 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--color-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--color-rule);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

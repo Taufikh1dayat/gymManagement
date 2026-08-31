@@ -40,7 +40,10 @@ export class AttendanceController {
       const page = Number(req.query.page) || 1;
       const limit = Number(req.query.limit) || 20;
 
-      const result = await AttendanceService.getAllAttendances(page, limit);
+      const search = req.query.search as string | undefined;
+      const date = req.query.date as string | undefined;
+
+      const result = await AttendanceService.getAllAttendances(page, limit, search, date);
       return successResponse(res, 'Semua data absensi berhasil diambil', result);
     } catch (error) {
       next(error);

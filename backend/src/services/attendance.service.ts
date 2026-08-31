@@ -113,11 +113,29 @@ export class AttendanceService {
     });
   }
 
-  static async getAllAttendances(page = 1, limit = 20) {
+  static async getAllAttendances(page = 1, limit = 20, search?: string, date?: string) {
     const skip = (page - 1) * limit;
+
+    const where: any = {};
+    if (date) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      const next = new Date(d);
+      next.setDate(next.getDate() + 1);
+      where.checkInTime = { gte: d, lt: next };
+    }
+    if (search) {
+      where.member = {
+        OR: [
+          { fullName: { contains: search } },
+          { user: { email: { contains: search } } },
+        ],
+      };
+    }
 
     const [attendances, total] = await Promise.all([
       prisma.attendance.findMany({
+        where,
         include: {
           member: {
             include: {
@@ -129,7 +147,7 @@ export class AttendanceService {
         skip,
         take: limit,
       }),
-      prisma.attendance.count(),
+      prisma.attendance.count({ where }),
     ]);
 
     return {

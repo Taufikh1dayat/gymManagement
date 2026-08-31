@@ -8,6 +8,8 @@ export const TrainerDashboard: React.FC = () => {
   const { user } = useAuth();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [markingId, setMarkingId] = useState<string | null>(null);
+  const [message, setMessage] = useState('');
 
   const fetchStats = async () => {
     try {
@@ -25,6 +27,19 @@ export const TrainerDashboard: React.FC = () => {
     fetchStats();
   }, []);
 
+
+  const handleMarkAttended = async (bookingId: string) => {
+    try {
+      setMarkingId(bookingId);
+      await GymService.markBookingAttended(bookingId);
+      setMessage('Kehadiran peserta berhasil dikonfirmasi');
+      await fetchStats();
+    } catch (err: any) {
+      setMessage(err.response?.data?.message || 'Gagal menandai kehadiran');
+    } finally {
+      setMarkingId(null);
+    }
+  };
   const trainer = data?.trainer;
   const schedules = data?.schedules || [];
 
@@ -34,13 +49,14 @@ export const TrainerDashboard: React.FC = () => {
       subtitle="Pantau agenda sesi kelas, kuota yang terisi, dan daftar nama peserta secara real-time."
     >
       <div className="space-y-8 max-w-6xl">
+        {message && <div className="p-3 rounded border border-gold-400/40 bg-gold-400/10 text-gold-300 text-sm">{message}</div>}
         {/* BANNER UTAMA */}
         <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
-            <span className="text-xs text-gold-400 font-bold uppercase tracking-wider block mb-1">
-              PELATIH: {trainer?.specialization || user?.trainer?.specialization || 'STRENGTH & BIOMECHANICS'}
+            <span className="text-xs text-zinc-500 font-medium block mb-1">
+              Pelatih {trainer?.specialization || user?.trainer?.specialization || 'STRENGTH & BIOMECHANICS'}
             </span>
-            <h2 className="font-heading text-3xl font-bold uppercase text-white">
+            <h2 className="font-heading text-3xl font-semibold text-white">
               Coach {trainer?.fullName || user?.trainer?.fullName || user?.email.split('@')[0]}
             </h2>
             <p className="text-sm text-zinc-300 mt-1">
@@ -67,21 +83,21 @@ export const TrainerDashboard: React.FC = () => {
                 key={item.id}
                 className={`rounded-lg p-8 space-y-6 ${
                   idx === 0
-                    ? 'border-2 border-gold-400 bg-zinc-900 shadow-xl shadow-gold-400/10'
+                    ? 'border border-gold-400 bg-zinc-900'
                     : 'border border-zinc-800 bg-zinc-900'
                 }`}
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-xs text-gold-400 font-bold block">
-                      SESI // {item.dayOfWeek} • {item.time}
+                    <span className="text-xs text-gold-400 font-semibold block">
+                      {item.dayOfWeek} &middot; {item.time}
                     </span>
-                    <h3 className="font-heading text-2xl font-bold text-white mt-1">
+                    <h3 className="font-heading text-2xl font-semibold text-white mt-1">
                       {item.className}
                     </h3>
                   </div>
 
-                  <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase rounded">
+                  <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 text-xs font-semibold rounded">
                     Aktif
                   </span>
                 </div>
@@ -89,29 +105,29 @@ export const TrainerDashboard: React.FC = () => {
                 {/* Kapasitas */}
                 <div className="p-4 bg-zinc-950 border border-zinc-800 rounded-lg text-sm flex justify-between items-center">
                   <span>
-                    Peserta Terdaftar: <strong className="text-white">{item.bookedCount} dari {item.capacity} Kuota</strong>
+                    Peserta terdaftar: <strong className="text-white">{item.bookedCount} dari {item.capacity} kuota</strong>
                   </span>
-                  <span className="text-gold-400 font-bold">
-                    (Sisa {item.availableSlots} Tempat)
+                  <span className="text-gold-400 font-semibold">
+                    {item.availableSlots} tempat tersisa
                   </span>
                 </div>
 
                 {/* Roster Peserta */}
                 <div className="space-y-3">
-                  <span className="text-xs text-zinc-400 font-bold uppercase tracking-wider block">
-                    Daftar Peserta yang Terkonfirmasi:
+                  <span className="text-xs text-zinc-500 font-medium block">
+                    Peserta terkonfirmasi
                   </span>
                   <div className="space-y-2 text-sm max-h-60 overflow-y-auto pr-1">
                     {item.roster && item.roster.length > 0 ? (
                       item.roster.map((r: any) => (
                         <div key={r.bookingId} className="p-3 bg-zinc-950 border border-zinc-800 rounded-lg flex justify-between items-center">
                           <div>
-                            <span className="font-bold text-white block">
+                            <span className="font-semibold text-white block">
                               {r.number}. {r.memberName}
                             </span>
                             <span className="text-xs text-zinc-400">{r.planName}</span>
                           </div>
-                          <span className="text-emerald-400 text-xs font-semibold">Terkonfirmasi</span>
+                          <button onClick={() => handleMarkAttended(r.bookingId)} disabled={markingId === r.bookingId} className="px-3 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 text-xs font-semibold rounded disabled:opacity-50">{markingId === r.bookingId ? 'Memproses...' : 'Mark Attended'}</button>
                         </div>
                       ))
                     ) : (

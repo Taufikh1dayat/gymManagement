@@ -116,6 +116,16 @@ export class ClassController {
     }
   }
 
+
+  static async markAttended(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { id } = req.params;
+      const result = await ClassService.markAttended(id);
+      return successResponse(res, 'Peserta berhasil ditandai hadir', result);
+    } catch (error) {
+      next(error);
+    }
+  }
   static async getScheduleRoster(req: Request, res: Response, next: NextFunction) {
     try {
       const { scheduleId } = req.params;

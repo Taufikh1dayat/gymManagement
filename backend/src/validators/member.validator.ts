@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const createMemberSchema = z.object({
   body: z.object({
-    email: z.string().email('Format email tidak valid'),
+    email: z.string().email('Email harus valid, contoh: nama@gmail.com'),
     password: z.string().min(6, 'Password minimal 6 karakter'),
     fullName: z.string().min(2, 'Nama lengkap minimal 2 karakter'),
     phone: z.string().optional(),

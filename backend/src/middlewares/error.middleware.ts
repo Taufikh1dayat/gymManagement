@@ -18,7 +18,9 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ) => {
-  console.error('Error:', err);
+  if (!(err instanceof ZodError)) {
+    console.error('Error:', err);
+  }
 
   if (err instanceof AppError) {
     return errorResponse(res, err.message, err.statusCode);

@@ -1,174 +1,115 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
-import { useAuth } from '../../contexts/AuthContext';
 import { GymService } from '../../services/gym.service';
-import { RefreshCw } from 'lucide-react';
+import { Plus, RefreshCw, Trash2 } from 'lucide-react';
+
+const inputClass = 'bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-white rounded focus:outline-none focus:border-gold-400';
+const buttonClass = 'px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded disabled:opacity-50';
 
 export const AdminDashboard: React.FC = () => {
-  const { user } = useAuth();
   const [data, setData] = useState<any>(null);
+  const [members, setMembers] = useState<any[]>([]);
+  const [plans, setPlans] = useState<any[]>([]);
+  const [classes, setClasses] = useState<any[]>([]);
+  const [schedules, setSchedules] = useState<any[]>([]);
+  const [trainers, setTrainers] = useState<any[]>([]);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState('');
+  const [memberForm, setMemberForm] = useState({ email: '', password: 'member123', fullName: '', phone: '', address: '', emergencyContact: '' });
+  const [planForm, setPlanForm] = useState({ name: '', description: '', durationInDays: 30, price: 0, isActive: true });
+  const [classForm, setClassForm] = useState({ name: '', description: '', capacity: 20, imageUrl: '' });
+  const [scheduleForm, setScheduleForm] = useState({ classId: '', trainerId: '', dayOfWeek: 'MONDAY', startTime: '08:00', endTime: '09:00' });
 
-  const fetchStats = async () => {
+  const loadAll = async () => {
+    setLoading(true);
     try {
-      setLoading(true);
-      const res = await GymService.getAdminDashboard();
-      setData(res);
+      const [stats, memberData, planData, classData, scheduleData, trainerData] = await Promise.all([
+        GymService.getAdminDashboard(),
+        GymService.getMembers(search),
+        GymService.getMembershipPlans(false),
+        GymService.getClasses(),
+        GymService.getSchedules(),
+        GymService.getTrainers(),
+      ]);
+      setData(stats);
+      setMembers(memberData.members || []);
+      setPlans(planData || []);
+      setClasses(classData || []);
+      setSchedules(scheduleData || []);
+      setTrainers(trainerData || []);
     } catch (err: any) {
-      console.error('Failed to load admin stats:', err);
+      setMessage(err.response?.data?.message || 'Gagal memuat data admin');
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
+  useEffect(() => { loadAll(); }, []);
+
+  const save = async (fn: () => Promise<any>, ok: string) => {
+    try {
+      await fn();
+      setMessage(ok);
+      await loadAll();
+    } catch (err: any) {
+      setMessage(err.response?.data?.message || 'Operasi gagal');
+    }
+  };
 
   return (
-    <DashboardLayout
-      title="Ringkasan Operasional & Keuangan"
-      subtitle="Pantau jumlah member aktif, arus check-in, dan transaksi terkini secara real-time dari database."
-    >
+    <DashboardLayout title="Panel Manajemen Admin" subtitle="Kelola member, paket, kelas, dan jadwal langsung dari dashboard.">
       <div className="space-y-8 max-w-7xl">
-        {/* METRIK UTAMA */}
-        <div className="border border-zinc-800 bg-zinc-900 rounded-lg grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800 text-sm">
-          <div className="p-6">
-            <div className="flex justify-between items-start">
-              <span className="text-zinc-400 block text-xs font-semibold uppercase">TOTAL MEMBER</span>
-              <button onClick={fetchStats} className="text-zinc-400 hover:text-white" title="Refresh">
-                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-              </button>
-            </div>
-            <span className="font-heading text-3xl sm:text-4xl font-bold text-white block mt-2">
-              {data?.metrics?.totalMembers ?? 0}
-            </span>
-            <span className="text-emerald-400 text-xs block mt-1 font-semibold">Database Terhubung</span>
-          </div>
+        {message && <div className="p-3 rounded border border-gold-400/40 bg-gold-400/10 text-gold-300 text-sm">{message}</div>}
 
-          <div className="p-6">
-            <span className="text-zinc-400 block text-xs font-semibold uppercase">MEMBERSHIP AKTIF</span>
-            <span className="font-heading text-3xl sm:text-4xl font-bold text-white block mt-2">
-              {data?.metrics?.activeMembers ?? 0}
-            </span>
-            <span className="text-zinc-300 text-xs block mt-1">
-              {data?.metrics?.retentionRate ?? '0%'} Tingkat Keaktifan
-            </span>
-          </div>
-
-          <div className="p-6">
-            <span className="text-zinc-400 block text-xs font-semibold uppercase">CHECK-IN HARI INI</span>
-            <span className="font-heading text-3xl sm:text-4xl font-bold text-gold-400 block mt-2">
-              {data?.metrics?.todayCheckIns ?? 0}
-            </span>
-            <span className="text-zinc-300 text-xs block mt-1">Total Kunjungan Hari Ini</span>
-          </div>
-
-          <div className="p-6">
-            <span className="text-zinc-400 block text-xs font-semibold uppercase">OMZET BULAN INI</span>
-            <span className="font-heading text-2xl sm:text-3xl font-bold text-white block mt-2 truncate">
-              {data?.metrics?.formattedMonthlyRevenue ?? 'Rp 0'}
-            </span>
-            <span className="text-emerald-400 text-xs block mt-1 font-semibold">Total Terbayar (PAID)</span>
-          </div>
+        <div className="border border-zinc-800 bg-zinc-900 rounded-lg grid grid-cols-2 lg:grid-cols-4 divide-x divide-zinc-800 text-sm">
+          {[['Total member', data?.metrics?.totalMembers ?? 0], ['Membership aktif', data?.metrics?.activeMembers ?? 0], ['Check-in hari ini', data?.metrics?.todayCheckIns ?? 0], ['Omzet bulan ini', data?.metrics?.formattedMonthlyRevenue ?? 'Rp 0']].map(([label, value]) => (
+            <div key={label} className="p-5"><p className="text-xs text-zinc-500 font-medium">{label}</p><p className="text-3xl font-heading font-semibold text-white mt-1">{value}</p></div>
+          ))}
         </div>
 
-        {/* TABEL PRIORITAS */}
+        <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row justify-between gap-3"><h3 className="font-heading text-xl font-semibold text-white">Manajemen Member</h3><div className="flex gap-2"><input className={inputClass} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama/email"/><button className={buttonClass} onClick={loadAll}><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /></button></div></div>
+          <form onSubmit={(e) => { e.preventDefault(); save(() => GymService.createMember(memberForm), 'Member baru dibuat'); }} className="grid grid-cols-1 md:grid-cols-6 gap-2">
+            <input className={inputClass} required placeholder="Email" value={memberForm.email} onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}/>
+            <input className={inputClass} required placeholder="Password" value={memberForm.password} onChange={(e) => setMemberForm({ ...memberForm, password: e.target.value })}/>
+            <input className={inputClass} required placeholder="Nama lengkap" value={memberForm.fullName} onChange={(e) => setMemberForm({ ...memberForm, fullName: e.target.value })}/>
+            <input className={inputClass} placeholder="No HP" value={memberForm.phone} onChange={(e) => setMemberForm({ ...memberForm, phone: e.target.value })}/>
+            <input className={inputClass} placeholder="Alamat" value={memberForm.address} onChange={(e) => setMemberForm({ ...memberForm, address: e.target.value })}/>
+            <button className={buttonClass}><Plus className="h-4 w-4 inline mr-1"/>Tambah</button>
+          </form>
+          <div className="overflow-x-auto"><table className="w-full text-sm"><tbody className="divide-y divide-zinc-800">{members.map((m) => <tr key={m.id}><td className="py-3 text-white font-bold">{m.fullName}<span className="block text-xs text-zinc-400">{m.user?.email}</span></td><td>{m.phone || '-'}</td><td>{m.memberships?.[0]?.status || 'NONAKTIF'}</td><td className="text-right"><button className="text-red-400" onClick={() => save(() => GymService.deleteMember(m.id), 'Member dinonaktifkan/dihapus')}><Trash2 className="h-4 w-4"/></button></td></tr>)}</tbody></table></div>
+        </section>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Member Akan Kedaluwarsa */}
-          <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
-            <div className="flex justify-between items-center border-b border-zinc-800 pb-3">
-              <div>
-                <h3 className="font-heading text-lg font-bold text-white">
-                  Member Mendekati Jatuh Tempo (≤ 7 Hari)
-                </h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Perlu tindak lanjut perpanjangan paket.</p>
-              </div>
-              <span className="text-xs font-bold text-gold-400 bg-gold-400/10 px-2.5 py-1 rounded">
-                {data?.expiringMemberships?.length ?? 0} Member
-              </span>
-            </div>
+          <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
+            <h3 className="font-heading text-xl font-semibold text-white">Paket Membership</h3>
+            <form onSubmit={(e) => { e.preventDefault(); save(() => GymService.createMembershipPlan(planForm), 'Paket dibuat'); }} className="grid grid-cols-2 gap-2">
+              <input className={inputClass} required placeholder="Nama paket" value={planForm.name} onChange={(e) => setPlanForm({ ...planForm, name: e.target.value })}/>
+              <input className={inputClass} type="number" required placeholder="Harga" value={planForm.price} onChange={(e) => setPlanForm({ ...planForm, price: Number(e.target.value) })}/>
+              <input className={inputClass} type="number" required placeholder="Durasi hari" value={planForm.durationInDays} onChange={(e) => setPlanForm({ ...planForm, durationInDays: Number(e.target.value) })}/>
+              <button className={buttonClass}>Tambah Paket</button>
+            </form>
+            {plans.map((p) => <div key={p.id} className="p-3 bg-zinc-950 border border-zinc-800 rounded flex justify-between text-sm"><span className="text-white font-bold">{p.name} â€” Rp {Number(p.price).toLocaleString('id-ID')} / {p.durationInDays} hari</span><button className="text-red-400" onClick={() => save(() => GymService.deleteMembershipPlan(p.id), 'Paket dinonaktifkan')}>Nonaktifkan</button></div>)}
+          </section>
 
-            <div className="space-y-3 text-sm">
-              {data?.expiringMemberships && data.expiringMemberships.length > 0 ? (
-                data.expiringMemberships.map((item: any) => (
-                  <div key={item.id} className="p-3.5 bg-zinc-950 border border-zinc-800 rounded-lg flex justify-between items-center">
-                    <div>
-                      <p className="font-bold text-white">{item.name}</p>
-                      <p className="text-xs text-zinc-400">{item.planName} • Exp: {item.endDate}</p>
-                    </div>
-                    <span className="text-xs text-gold-400 font-semibold bg-gold-400/10 px-2 py-1 rounded">
-                      {item.daysLeft}
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <p className="text-center py-6 text-zinc-500 text-sm">
-                  Tidak ada member yang akan kedaluwarsa dalam 7 hari ke depan.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Transaksi Terkini */}
-          <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
-            <div className="flex justify-between items-center border-b border-zinc-800 pb-3">
-              <div>
-                <h3 className="font-heading text-lg font-bold text-white">
-                  Transaksi Pembayaran Terkini
-                </h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Pemasukan kas dan invoice live database.</p>
-              </div>
-              <span className="text-xs font-bold text-zinc-400">Live</span>
-            </div>
-
-            <div className="space-y-3 text-sm">
-              {data?.recentPayments && data.recentPayments.length > 0 ? (
-                data.recentPayments.map((pay: any) => (
-                  <div key={pay.id} className="p-3.5 bg-zinc-950 border border-zinc-800 rounded-lg flex justify-between items-center">
-                    <div>
-                      <p className="font-bold text-white">{pay.member}</p>
-                      <p className="text-xs text-zinc-400">INV-{pay.id.substring(0, 8).toUpperCase()} • {pay.method}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-white">{pay.amount}</p>
-                      <span className={`text-xs font-semibold ${pay.status === 'PAID' ? 'text-emerald-400' : 'text-amber-400'}`}>
-                        {pay.status === 'PAID' ? 'Lunas' : pay.status}
-                      </span>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p className="text-center py-6 text-zinc-500 text-sm">
-                  Belum ada transaksi pembayaran tercatat.
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* KETERISIAN KELAS */}
-        <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-6">
-          <div>
-            <h3 className="font-heading text-2xl font-bold text-white">
-              Tingkat Keterisian Kelas Kebugaran
-            </h3>
-            <p className="text-sm text-zinc-400 mt-1">Okupansi peserta terdaftar per program kelas.</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
-            {data?.classOccupancy && data.classOccupancy.length > 0 ? (
-              data.classOccupancy.map((cls: any) => (
-                <div key={cls.id} className="p-6 border border-zinc-800 bg-zinc-950 rounded-lg space-y-1">
-                  <span className="text-zinc-400 text-xs font-semibold uppercase">{cls.name}</span>
-                  <p className="font-heading text-2xl font-bold text-white">{cls.percentage} Keterisian</p>
-                  <p className="text-zinc-400 text-xs">Total {cls.booked} Peserta Terdaftar</p>
-                </div>
-              ))
-            ) : (
-              <p className="text-zinc-500 text-sm">Data okupansi kelas sedang dimuat...</p>
-            )}
-          </div>
+          <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
+            <h3 className="font-heading text-xl font-semibold text-white">Kelas & Jadwal</h3>
+            <form onSubmit={(e) => { e.preventDefault(); save(() => GymService.createClass({ ...classForm, imageUrl: classForm.imageUrl || undefined }), 'Kelas dibuat'); }} className="grid grid-cols-2 gap-2">
+              <input className={inputClass} required placeholder="Nama kelas" value={classForm.name} onChange={(e) => setClassForm({ ...classForm, name: e.target.value })}/>
+              <input className={inputClass} type="number" required placeholder="Kapasitas" value={classForm.capacity} onChange={(e) => setClassForm({ ...classForm, capacity: Number(e.target.value) })}/>
+              <input className={`${inputClass} col-span-2`} placeholder="Deskripsi" value={classForm.description} onChange={(e) => setClassForm({ ...classForm, description: e.target.value })}/>
+              <button className={`${buttonClass} col-span-2`}>Tambah Kelas</button>
+            </form>
+            <form onSubmit={(e) => { e.preventDefault(); save(() => GymService.createSchedule(scheduleForm), 'Jadwal dibuat'); }} className="grid grid-cols-2 gap-2">
+              <select className={inputClass} required value={scheduleForm.classId} onChange={(e) => setScheduleForm({ ...scheduleForm, classId: e.target.value })}><option value="">Pilih kelas</option>{classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+              <select className={inputClass} required value={scheduleForm.trainerId} onChange={(e) => setScheduleForm({ ...scheduleForm, trainerId: e.target.value })}><option value="">Pilih trainer</option>{trainers.map((t) => <option key={t.id} value={t.id}>{t.fullName}</option>)}</select>
+              <select className={inputClass} value={scheduleForm.dayOfWeek} onChange={(e) => setScheduleForm({ ...scheduleForm, dayOfWeek: e.target.value })}>{['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'].map((d) => <option key={d}>{d}</option>)}</select>
+              <div className="grid grid-cols-2 gap-2"><input className={inputClass} type="time" value={scheduleForm.startTime} onChange={(e) => setScheduleForm({ ...scheduleForm, startTime: e.target.value })}/><input className={inputClass} type="time" value={scheduleForm.endTime} onChange={(e) => setScheduleForm({ ...scheduleForm, endTime: e.target.value })}/></div>
+              <button className={`${buttonClass} col-span-2`}>Tambah Jadwal</button>
+            </form>
+            {schedules.slice(0, 8).map((s) => <div key={s.id} className="p-3 bg-zinc-950 border border-zinc-800 rounded flex justify-between text-sm"><span className="text-white">{s.class?.name} â€” {s.trainer?.fullName} â€” {s.dayOfWeek} {s.startTime}</span><button className="text-red-400" onClick={() => save(() => GymService.deleteSchedule(s.id), 'Jadwal dihapus')}>Hapus</button></div>)}
+          </section>
         </div>
       </div>
     </DashboardLayout>

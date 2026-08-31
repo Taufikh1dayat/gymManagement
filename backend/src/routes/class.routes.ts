@@ -30,6 +30,8 @@ router.delete('/schedules/:id', authenticate, requireRoles(Role.ADMIN), ClassCon
 router.post('/bookings', authenticate, validateRequest(bookClassSchema), ClassController.bookClass);
 router.get('/bookings/my', authenticate, ClassController.getMyBookings);
 router.delete('/bookings/:id', authenticate, ClassController.cancelBooking);
+router.patch('/bookings/:id/attended', authenticate, requireRoles(Role.ADMIN, Role.TRAINER, Role.STAFF), ClassController.markAttended);
+
 router.get('/schedules/:scheduleId/roster', authenticate, requireRoles(Role.ADMIN, Role.TRAINER, Role.STAFF), ClassController.getScheduleRoster);
 
 export default router;

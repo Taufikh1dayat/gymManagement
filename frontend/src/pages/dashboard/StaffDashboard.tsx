@@ -1,220 +1,125 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { GymService } from '../../services/gym.service';
 import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
+
+const inputClass = 'bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-white rounded focus:outline-none focus:border-gold-400';
+const buttonClass = 'px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded disabled:opacity-50';
 
 export const StaffDashboard: React.FC = () => {
   const [memberIdQuery, setMemberIdQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [attendances, setAttendances] = useState<any[]>([]);
-  const [loadingTable, setLoadingTable] = useState(false);
-  const [checkInResult, setCheckInResult] = useState<{
-    success: boolean;
-    message: string;
-    member?: any;
-  } | null>(null);
+  const [members, setMembers] = useState<any[]>([]);
+  const [plans, setPlans] = useState<any[]>([]);
+  const [memberships, setMemberships] = useState<any[]>([]);
+  const [search, setSearch] = useState('');
+  const [date, setDate] = useState('');
+  const [checkInResult, setCheckInResult] = useState<{ success: boolean; message: string; member?: any } | null>(null);
+  const [message, setMessage] = useState('');
+  const [memberForm, setMemberForm] = useState({ email: '', password: 'member123', fullName: '', phone: '', address: '', emergencyContact: '' });
+  const [saleForm, setSaleForm] = useState({ memberId: '', planId: '', paymentMethod: 'CASH' });
 
-  const fetchTodayAttendances = async () => {
+  const loadAll = async () => {
+    setLoading(true);
     try {
-      setLoadingTable(true);
-      const data = await GymService.getTodayAttendance();
-      setAttendances(data);
+      const [attendanceData, memberData, planData, membershipData] = await Promise.all([
+        GymService.getAttendances(search, date),
+        GymService.getMembers(''),
+        GymService.getMembershipPlans(true),
+        GymService.getMemberships(),
+      ]);
+      setAttendances(attendanceData.attendances || []);
+      setMembers(memberData.members || []);
+      setPlans(planData || []);
+      setMemberships(membershipData.memberships || []);
     } catch (err: any) {
-      console.error('Failed to load today attendances:', err);
-    } finally {
-      setLoadingTable(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchTodayAttendances();
-  }, []);
-
-  const handleCheckIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!memberIdQuery.trim()) return;
-
-    try {
-      setLoading(true);
-      setCheckInResult(null);
-      const res = await GymService.checkIn(memberIdQuery.trim());
-      setCheckInResult({
-        success: true,
-        message: res.message || 'ABSENSI BERHASIL. AKSES MASUK DIIZINKAN.',
-        member: res.data?.member,
-      });
-      setMemberIdQuery('');
-      await fetchTodayAttendances();
-    } catch (err: any) {
-      setCheckInResult({
-        success: false,
-        message: err.response?.data?.message || 'Gagal memverifikasi member. Pastikan ID atau email valid dan membership aktif.',
-      });
+      setMessage(err.response?.data?.message || 'Gagal memuat data resepsionis');
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => { loadAll(); }, []);
+
+  const handleCheckIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!memberIdQuery.trim()) return;
+    try {
+      setLoading(true);
+      setCheckInResult(null);
+      const res = await GymService.checkIn(memberIdQuery.trim());
+      setCheckInResult({ success: true, message: res.message || 'ABSENSI BERHASIL. AKSES MASUK DIIZINKAN.', member: res.data?.member });
+      setMemberIdQuery('');
+      await loadAll();
+    } catch (err: any) {
+      setCheckInResult({ success: false, message: err.response?.data?.message || 'Gagal memverifikasi member.' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const save = async (fn: () => Promise<any>, ok: string) => {
+    try {
+      await fn();
+      setMessage(ok);
+      await loadAll();
+    } catch (err: any) {
+      setMessage(err.response?.data?.message || 'Operasi gagal');
+    }
+  };
+
+  const handleSellMembership = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const plan = plans.find((p) => p.id === saleForm.planId);
+    await save(async () => {
+      const membership = await GymService.subscribePlanForMember(saleForm.memberId, saleForm.planId);
+      await GymService.recordPaymentForMember(saleForm.memberId, membership.id, Number(plan.price), saleForm.paymentMethod);
+    }, 'Membership dan pembayaran kasir berhasil dicatat');
+  };
+
   return (
-    <DashboardLayout
-      title="Terminal Absensi & Resepsionis"
-      subtitle="Validasi cepat kartu akses member dan pantau arus kehadiran di lantai gym secara real-time."
-    >
-      <div className="space-y-8 max-w-5xl">
-        {/* SCANNER TERMINAL */}
-        <div className="border-2 border-gold-400 rounded-lg p-8 bg-zinc-900 shadow-xl shadow-gold-400/10 space-y-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h2 className="font-heading text-2xl font-bold text-white">
-                Check-in Kehadiran Member
-              </h2>
-              <p className="text-sm text-zinc-400 mt-0.5">
-                Scan kode barcode atau masukkan email/ID member.
-              </p>
-            </div>
-            <span className="text-xs font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1 rounded">
-              Scanner Aktif Live
-            </span>
-          </div>
+    <DashboardLayout title="Terminal Resepsionis & Kasir" subtitle="Check-in, daftar member walk-in, pembayaran tunai/QRIS, dan filter absensi.">
+      <div className="space-y-8 max-w-7xl">
+        {message && <div className="p-3 rounded border border-gold-400/40 bg-gold-400/10 text-gold-300 text-sm">{message}</div>}
 
+        <div className="border border-gold-400 rounded-lg p-8 bg-zinc-900 space-y-6">
+          <h2 className="font-heading text-2xl font-semibold text-white">Check-in Kehadiran Member</h2>
           <form onSubmit={handleCheckIn} className="flex flex-col sm:flex-row gap-4">
-            <input
-              type="text"
-              required
-              value={memberIdQuery}
-              onChange={(e) => setMemberIdQuery(e.target.value)}
-              placeholder="Masukkan email (contoh: member@gym.com) atau scan UUID..."
-              className="flex-1 bg-zinc-950 border border-zinc-700 px-4 py-3.5 text-sm text-white rounded-lg focus:outline-none focus:border-gold-400 transition placeholder-zinc-500"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-8 py-3.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded-lg shadow transition disabled:opacity-50 flex items-center justify-center space-x-2"
-            >
-              <span>{loading ? 'Memvalidasi...' : 'Verifikasi Masuk'}</span>
-            </button>
+            <input className={`${inputClass} flex-1`} required value={memberIdQuery} onChange={(e) => setMemberIdQuery(e.target.value)} placeholder="Email atau UUID member" />
+            <button className={buttonClass} disabled={loading}>{loading ? 'Memvalidasi...' : 'Verifikasi Masuk'}</button>
           </form>
-
-          {/* Quick Demo Fill Buttons */}
-          <div className="flex items-center space-x-2 text-xs text-zinc-400 pt-1">
-            <span>Uji Coba Cepat:</span>
-            <button
-              type="button"
-              onClick={() => setMemberIdQuery('member@gym.com')}
-              className="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-gold-300 font-semibold"
-            >
-              Member Aktif (member@gym.com)
-            </button>
-          </div>
-
-          {/* Validation Result */}
-          {checkInResult && (
-            <div className={`p-6 border rounded-lg text-sm space-y-3 ${
-              checkInResult.success
-                ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-300'
-                : 'border-red-500/40 bg-red-950/30 text-red-300'
-            }`}>
-              <div className="flex items-start justify-between gap-4 font-bold">
-                <div className="flex items-center space-x-2">
-                  {checkInResult.success ? (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400 flex-shrink-0" />
-                  ) : (
-                    <AlertCircle className="h-5 w-5 text-red-400 flex-shrink-0" />
-                  )}
-                  <span>{checkInResult.message}</span>
-                </div>
-                {checkInResult.member && (
-                  <span className="text-xs text-zinc-300 font-mono">
-                    Waktu: {checkInResult.member.checkInTime}
-                  </span>
-                )}
-              </div>
-
-              {checkInResult.member && (
-                <div className="pt-3 border-t border-emerald-500/20 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-zinc-200">
-                  <div>
-                    <span className="text-zinc-400 block font-medium">NAMA MEMBER</span>
-                    <strong className="text-white text-sm">{checkInResult.member.fullName}</strong>
-                  </div>
-                  <div>
-                    <span className="text-zinc-400 block font-medium">PAKET MEMBERSHIP</span>
-                    <strong className="text-white">{checkInResult.member.planName}</strong>
-                  </div>
-                  <div>
-                    <span className="text-zinc-400 block font-medium">MASA BERLAKU</span>
-                    <strong className="text-emerald-400">{checkInResult.member.expiresIn}</strong>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+          {checkInResult && <div className={`p-4 border rounded text-sm ${checkInResult.success ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-300' : 'border-red-500/40 bg-red-950/30 text-red-300'}`}>{checkInResult.success ? <CheckCircle2 className="inline h-4 w-4 mr-2"/> : <AlertCircle className="inline h-4 w-4 mr-2"/>}{checkInResult.message}</div>}
         </div>
 
-        {/* RECENT CHECK-INS */}
-        <div className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h3 className="font-heading text-2xl font-bold text-white">
-                Daftar Kehadiran Hari Ini
-              </h3>
-              <p className="text-sm text-zinc-400 mt-0.5">Catatan waktu check-in member di pintu masuk.</p>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-sm text-gold-400 font-bold">
-                Total: {attendances.length} Kunjungan Hari Ini
-              </span>
-              <button
-                onClick={fetchTodayAttendances}
-                className="text-zinc-400 hover:text-white p-1"
-                title="Refresh Table"
-              >
-                <RefreshCw className={`h-4 w-4 ${loadingTable ? 'animate-spin' : ''}`} />
-              </button>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
+            <h3 className="font-heading text-xl font-semibold text-white">Pendaftaran Member Walk-in</h3>
+            <form onSubmit={(e) => { e.preventDefault(); save(() => GymService.createMember(memberForm), 'Member walk-in berhasil didaftarkan'); }} className="grid grid-cols-2 gap-2">
+              <input className={inputClass} required placeholder="Email" value={memberForm.email} onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}/>
+              <input className={inputClass} required placeholder="Password" value={memberForm.password} onChange={(e) => setMemberForm({ ...memberForm, password: e.target.value })}/>
+              <input className={inputClass} required placeholder="Nama lengkap" value={memberForm.fullName} onChange={(e) => setMemberForm({ ...memberForm, fullName: e.target.value })}/>
+              <input className={inputClass} placeholder="No HP" value={memberForm.phone} onChange={(e) => setMemberForm({ ...memberForm, phone: e.target.value })}/>
+              <button className={`${buttonClass} col-span-2`}>Daftarkan Member</button>
+            </form>
+          </section>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-800 text-zinc-400 font-semibold">
-                <tr>
-                  <th className="pb-3">Waktu</th>
-                  <th className="pb-3">Nama Member</th>
-                  <th className="pb-3">Paket</th>
-                  <th className="pb-3 text-right">Status Akses</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-800 text-zinc-300">
-                {attendances.length > 0 ? (
-                  attendances.map((att: any) => (
-                    <tr key={att.id} className="hover:bg-zinc-800/40">
-                      <td className="py-4 text-zinc-400">
-                        {new Date(att.checkInTime).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB
-                      </td>
-                      <td className="py-4 font-bold text-white">
-                        {att.member?.fullName}
-                        <span className="block text-xs font-normal text-zinc-400">
-                          {att.member?.user?.email}
-                        </span>
-                      </td>
-                      <td className="py-4">
-                        {att.member?.memberships?.[0]?.plan?.name || att.notes || 'Member'}
-                      </td>
-                      <td className="py-4 text-right">
-                        <span className="text-emerald-400 font-semibold">✓ Diizinkan</span>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={4} className="py-8 text-center text-zinc-500">
-                      Belum ada member yang check-in hari ini.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+          <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-6 space-y-4">
+            <h3 className="font-heading text-xl font-semibold text-white">Kasir Membership</h3>
+            <form onSubmit={handleSellMembership} className="grid grid-cols-2 gap-2">
+              <select className={inputClass} required value={saleForm.memberId} onChange={(e) => setSaleForm({ ...saleForm, memberId: e.target.value })}><option value="">Pilih member</option>{members.map((m) => <option key={m.id} value={m.id}>{m.fullName}</option>)}</select>
+              <select className={inputClass} required value={saleForm.planId} onChange={(e) => setSaleForm({ ...saleForm, planId: e.target.value })}><option value="">Pilih paket</option>{plans.map((p) => <option key={p.id} value={p.id}>{p.name} - Rp {Number(p.price).toLocaleString('id-ID')}</option>)}</select>
+              <select className={inputClass} value={saleForm.paymentMethod} onChange={(e) => setSaleForm({ ...saleForm, paymentMethod: e.target.value })}><option>CASH</option><option>QRIS</option><option>TRANSFER</option></select>
+              <button className={buttonClass}>Catat Pembayaran</button>
+            </form>
+            <p className="text-xs text-zinc-500">Pending membership: {memberships.filter((m) => m.status === 'PENDING').length}</p>
+          </section>
         </div>
+
+        <section className="border border-zinc-800 bg-zinc-900 rounded-lg p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between gap-3"><h3 className="font-heading text-2xl font-semibold text-white">Riwayat Absensi</h3><div className="flex gap-2"><input className={inputClass} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama/email"/><input className={inputClass} type="date" value={date} onChange={(e) => setDate(e.target.value)}/><button className={buttonClass} onClick={loadAll}><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div></div>
+          <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="border-b border-zinc-800 text-zinc-400"><tr><th className="pb-3">Waktu</th><th className="pb-3">Nama Member</th><th className="pb-3">Email</th><th className="pb-3">Catatan</th></tr></thead><tbody className="divide-y divide-zinc-800 text-zinc-300">{attendances.map((a) => <tr key={a.id}><td className="py-3">{new Date(a.checkInTime).toLocaleString('id-ID')}</td><td className="py-3 font-semibold text-white">{a.member?.fullName}</td><td>{a.member?.user?.email}</td><td>{a.notes}</td></tr>)}</tbody></table></div>
+        </section>
       </div>
     </DashboardLayout>
   );

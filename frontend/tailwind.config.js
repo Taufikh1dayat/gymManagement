@@ -15,17 +15,17 @@ export default {
     extend: {
       colors: {
         gold: {
-          50: '#fcfaf2',
-          100: '#f6f1df',
-          200: '#ede1be',
-          300: '#dfca93',
-          400: '#d4af37', // Luxurious Champagne Gold
-          500: '#c29b2b',
-          600: '#a77f22',
-          700: '#855f1e',
-          800: '#6f4e1f',
-          900: '#5e421e',
-          950: '#36240d',
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2dd4bf', // Teal accent (Hallmark Midnight)
+          500: '#14b8a6',
+          600: '#0d9488',
+          700: '#0f766e',
+          800: '#115e59',
+          900: '#134e4a',
+          950: '#042f2e',
         },
       },
     },

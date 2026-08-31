@@ -166,6 +166,26 @@ export class ClassService {
     return booking;
   }
 
+
+  static async markAttended(bookingId: string) {
+    const booking = await prisma.classBooking.findUnique({
+      where: { id: bookingId },
+    });
+    if (!booking) {
+      throw new AppError('Booking tidak ditemukan', 404);
+    }
+    if (booking.status !== BookingStatus.BOOKED) {
+      throw new AppError('Hanya booking dengan status BOOKED yang bisa ditandai hadir', 400);
+    }
+    return prisma.classBooking.update({
+      where: { id: bookingId },
+      data: { status: BookingStatus.ATTENDED },
+      include: {
+        member: true,
+        schedule: { include: { class: true, trainer: true } },
+      },
+    });
+  }
   static async cancelBooking(bookingId: string, memberId?: string) {
     const booking = await prisma.classBooking.findUnique({
       where: { id: bookingId },
