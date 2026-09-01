@@ -1,4 +1,4 @@
-# 🏋️‍♂️ KINETIC ATHLETIC CLUB — Gym Management System
+#  KINETIC ATHLETIC CLUB — Gym Management System
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
@@ -11,31 +11,31 @@
 
 ---
 
-## 🌟 Fitur Utama
+##  Fitur Utama
 
-### 1. 🛡️ Role-Based Access Control (RBAC) & Multi-Dashboard
+### 1.  Role-Based Access Control (RBAC) & Multi-Dashboard
 Sistem memiliki 4 hak akses peran terpisah dengan antarmuka yang disesuaikan secara khusus:
-- 👑 **Admin / Eksekutif**:
+-  **Admin / Eksekutif**:
   - Ringkasan statistik performa gym secara *real-time* (total member, tingkat retensi, keterisian lantai gym, dan grafik pendapatan bulanan).
   - Peringatan dini member yang mendekati jatuh tempo (*contract expiration follow-up*).
   - Pencatatan transaksi kasir dan riwayat pembayaran invoice.
   - Laporan okupansi dan utilisasi kelas kebugaran.
-- 🏢 **Staff / Resepsionis**:
+-  **Staff / Resepsionis**:
   - Terminal scan barcode / email check-in instan di pintu masuk.
   - Verifikasi otomatis hak masuk (member aktif vs. member kedaluwarsa).
   - Pemantauan arus kedatangan member hari ini secara *real-time*.
-- 🏋️‍♂️ **Personal Trainer**:
+-  **Personal Trainer**:
   - Agenda harian kelas yang dipimpin beserta hitung mundur waktu sesi berikutnya.
   - Daftar peserta terkonfirmasi (*confirmed athlete roster*) per sesi.
   - Pemantauan sisa kuota dan kapasitas kelas.
   - Kolom catatan instruksi teknis dan pemanasan pelatih.
-- 👤 **Member / Atlet**:
+-  **Member / Atlet**:
   - Kartu Akses Gym Digital dilengkapi kode Barcode ID unik.
   - Indikator sisa masa aktif membership (*countdown days*).
   - Booking kelas kebugaran langsung dari jadwal mingguan.
   - Riwayat lengkap transaksi pembayaran dan status invoice lunas.
 
-### 2. 🌐 Portal Publik & Pengalaman Pengguna Modern
+### 2.  Portal Publik & Pengalaman Pengguna Modern
 - **Beranda Sinematik**: Informasi fasilitas, jam operasional, dan metrik kapasitas klub.
 - **Jadwal Kelas Interaktif**: Filter kelas berdasarkan hari (Senin s/d Sabtu) dengan status kuota peserta riil.
 - **Profil Trainer**: Daftar pelatih berlisensi (*CSCS, USAW, RYT-500*) beserta filosofi latihan dan formulir konsultasi privat.
@@ -45,7 +45,7 @@ Sistem memiliki 4 hak akses peran terpisah dengan antarmuka yang disesuaikan sec
 
 ---
 
-## 🛠️ Arsitektur & Teknologi
+##  Arsitektur & Teknologi
 
 | Layer | Teknologi / Library |
 | :--- | :--- |
@@ -56,7 +56,7 @@ Sistem memiliki 4 hak akses peran terpisah dengan antarmuka yang disesuaikan sec
 
 ---
 
-## 📁 Struktur Direktori Proyek
+##  Struktur Direktori Proyek
 
 ```text
 gymManagement/
@@ -98,7 +98,7 @@ gymManagement/
 
 ---
 
-## 🚀 Panduan Instalasi & Menjalankan Proyek
+##  Panduan Instalasi & Menjalankan Proyek
 
 ### 1. Prasyarat Sistem
 - **Node.js** versi 18.x atau lebih baru.
@@ -173,7 +173,7 @@ npm run dev
 
 ---
 
-## 🔑 Akun Demo untuk Pengujian
+##  Akun Demo untuk Pengujian
 
 Aplikasi dilengkapi dengan tombol *1-Click Demo Login* di halaman login, atau Anda dapat memasukkan kredensial berikut:
 
@@ -186,7 +186,7 @@ Aplikasi dilengkapi dengan tombol *1-Click Demo Login* di halaman login, atau An
 
 ---
 
-## 🗄️ Entitas Database (Prisma Schema)
+##  Entitas Database (Prisma Schema)
 
 Sistem menggunakan 10 tabel terelasi untuk menjamin integritas data:
 1. `User`: Akun pengguna sistem dengan enkripsi password BCrypt.
@@ -202,6 +202,6 @@ Sistem menggunakan 10 tabel terelasi untuk menjamin integritas data:
 
 ---
 
-## 📄 Lisensi
+##  Lisensi
 Proyek ini dilisensikan di bawah [MIT License](LICENSE).
 Dikembangkan untuk kebutuhan manajemen operasional klub kebugaran modern berstandar tinggi.
