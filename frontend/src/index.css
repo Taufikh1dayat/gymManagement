@@ -1,25 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Hallmark - macrostructure: Workbench - theme: Midnight
-   genre: modern-minimal - accent: oklch(0.72 0.14 195)
-   brand: Raleway + zinc-950/900/gold - consistent across app pages */
-
-:root {
-  --color-paper: oklch(0.145 0.005 260);
-  --color-paper-2: oklch(0.185 0.005 260);
-  --color-ink: oklch(0.92 0.003 260);
-  --color-ink-2: oklch(0.65 0.005 260);
-  --color-rule: oklch(0.24 0.005 260);
-  --color-accent: oklch(0.72 0.14 195);
-  --color-focus: oklch(0.72 0.14 195);
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --dur-micro: 150ms;
-  --dur-panel: 200ms;
-}
 
 *,
 *::before,
@@ -30,11 +13,17 @@
 @layer base {
   html,
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background-color: #09090b;
+    color: #f4f4f5;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #d4af37;
+    color: #09090b;
   }
 
   h1,
@@ -45,64 +34,68 @@
   h6,
   .font-heading,
   .font-display {
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--color-ink);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    font-family: 'Raleway', sans-serif !important;
+    letter-spacing: -0.02em;
+    color: #ffffff;
   }
 }
 
-@layer components {
-  .dashboard-shell {
-    --card: bg-zinc-900 border-zinc-800;
+/* Luxury Athletic Club Utilities */
+@layer utilities {
+  .bg-noise {
+    background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+    background-size: 28px 28px;
   }
 
-  .dashboard-shell [class*="shadow-gold"],
-  .dashboard-shell .shadow-xl,
-  .dashboard-shell .shadow-md {
-    box-shadow: none;
+  .text-stroke-watermark {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+    color: transparent;
   }
 
-  .dashboard-shell [class*="border-gold"] {
-    border-color: rgba(45, 212, 191, 0.4);
+  .text-stroke-gold {
+    -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3);
+    color: transparent;
   }
+}
 
-  .dashboard-shell input,
-  .dashboard-shell select,
-  .dashboard-shell button,
-  .dashboard-shell a {
-    transition-duration: var(--dur-micro);
-    transition-timing-function: var(--ease-out);
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
   }
+  100% {
+    transform: translateX(-50%);
+  }
+}
 
-  .dashboard-shell input:focus-visible,
-  .dashboard-shell select:focus-visible {
-    outline: none;
-    border-color: var(--color-focus);
-  }
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Custom minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-paper);
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-rule);
-  border-radius: 3px;
+  background: #27272a;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+  background: #d4af37;
 }
 
 @media (prefers-reduced-motion: reduce) {
