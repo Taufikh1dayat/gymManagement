@@ -13,6 +13,10 @@ import { AdminDashboard } from './pages/dashboard/AdminDashboard';
 import { StaffDashboard } from './pages/dashboard/StaffDashboard';
 import { TrainerDashboard } from './pages/dashboard/TrainerDashboard';
 import { MemberDashboard } from './pages/dashboard/MemberDashboard';
+import { ManageMembersPage } from './pages/dashboard/ManageMembersPage';
+import { ManagePlansPage } from './pages/dashboard/ManagePlansPage';
+import { ManageClassesPage } from './pages/dashboard/ManageClassesPage';
+import { ManagePaymentsPage } from './pages/dashboard/ManagePaymentsPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 
 export const App: React.FC = () => {
@@ -61,6 +65,40 @@ export const App: React.FC = () => {
         element={
           <ProtectedRoute allowedRoles={['MEMBER', 'ADMIN']}>
             <MemberDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Admin Management Pages */}
+      <Route
+        path="/dashboard/manage/members"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN', 'STAFF']}>
+            <ManageMembersPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/manage/plans"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN', 'STAFF']}>
+            <ManagePlansPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/manage/classes"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN', 'STAFF']}>
+            <ManageClassesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/manage/payments"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN', 'STAFF']}>
+            <ManagePaymentsPage />
           </ProtectedRoute>
         }
       />

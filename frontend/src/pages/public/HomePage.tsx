@@ -108,7 +108,7 @@ export const HomePage: React.FC = () => {
         {/* ========================================================================= */}
         {/* 1. HERO SECTION: EDITORIAL ATHLETIC LUXURY (NO AI SPARKLE BADGES)         */}
         {/* ========================================================================= */}
-        <section className="relative min-h-[92vh] flex items-center bg-zinc-950 border-b border-zinc-900 overflow-hidden">
+        <section className="relative min-h-[75vh] flex items-center bg-zinc-950 border-b border-zinc-900 overflow-hidden">
           {/* Background Photography with Architectural Vignette */}
           <div className="absolute inset-0 z-0">
             <img
@@ -120,17 +120,17 @@ export const HomePage: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/60"></div>
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-24 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-12 md:py-16 w-full mt-8 md:mt-0">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Headline Area (8 cols) */}
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-8 space-y-8"
+                className="lg:col-span-8 space-y-6"
               >
                 {/* Technical Athletic Stamp */}
-                <div className="inline-flex items-center space-x-3 text-xs font-mono tracking-widest text-zinc-400 uppercase py-1 px-3 border border-zinc-800 bg-zinc-900/60 backdrop-blur-md rounded">
+                <div className="inline-flex items-center space-x-3 text-[10px] sm:text-xs font-mono tracking-widest text-zinc-400 uppercase py-1 px-3 border border-zinc-800 bg-zinc-900/60 backdrop-blur-md rounded">
                   <span className="w-2 h-2 rounded-full bg-gold-400"></span>
                   <span className="text-zinc-200 font-bold">EST. 2026</span>
                   <span className="text-zinc-700">//</span>
@@ -140,9 +140,9 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 {/* Monumental Editorial Headline */}
-                <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tighter text-white leading-[0.92]">
+                <h1 className="font-heading font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tighter text-white leading-[0.95]">
                   THE ARCHITECTURE <br />
-                  <span className="font-serif italic font-normal text-gold-400 tracking-normal text-4xl sm:text-6xl lg:text-7xl lowercase">
+                  <span className="font-serif italic font-normal text-gold-400 tracking-normal text-3xl sm:text-5xl lg:text-6xl lowercase">
                     of
                   </span>{' '}
                   HUMAN <br />

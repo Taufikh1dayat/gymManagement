@@ -28,10 +28,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
       case 'STAFF':
         return [
           { name: 'Ringkasan', path: `/dashboard/${user.role.toLowerCase()}` },
-          { name: 'Absensi', path: '/dashboard/staff' },
-          { name: 'Member', path: '/dashboard/admin' },
-          { name: 'Kelas', path: '/classes' },
-          { name: 'Paket', path: '/pricing' },
+          { name: 'Check-in Absensi', path: '/dashboard/staff' },
+          { name: 'Kelola Member', path: '/dashboard/manage/members' },
+          { name: 'Kelola Paket', path: '/dashboard/manage/plans' },
+          { name: 'Kelola Kelas', path: '/dashboard/manage/classes' },
+          { name: 'Pembayaran', path: '/dashboard/manage/payments' },
         ];
       case 'TRAINER':
         return [
