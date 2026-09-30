@@ -1,26 +1,43 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { HomePage } from './pages/public/HomePage';
-import { AboutPage } from './pages/public/AboutPage';
-import { PricingPage } from './pages/public/PricingPage';
-import { ClassesPage } from './pages/public/ClassesPage';
-import { TrainersPage } from './pages/public/TrainersPage';
-import { FacilitiesPage } from './pages/public/FacilitiesPage';
-import { ContactPage } from './pages/public/ContactPage';
-import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
-import { AdminDashboard } from './pages/dashboard/AdminDashboard';
-import { StaffDashboard } from './pages/dashboard/StaffDashboard';
-import { TrainerDashboard } from './pages/dashboard/TrainerDashboard';
-import { MemberDashboard } from './pages/dashboard/MemberDashboard';
-import { ManageMembersPage } from './pages/dashboard/ManageMembersPage';
-import { ManagePlansPage } from './pages/dashboard/ManagePlansPage';
-import { ManageClassesPage } from './pages/dashboard/ManageClassesPage';
-import { ManagePaymentsPage } from './pages/dashboard/ManagePaymentsPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { RefreshCw } from 'lucide-react';
+
+// Public Pages (Lazy Loaded)
+const HomePage = lazy(() => import('./pages/public/HomePage').then(m => ({ default: m.HomePage })));
+const AboutPage = lazy(() => import('./pages/public/AboutPage').then(m => ({ default: m.AboutPage })));
+const PricingPage = lazy(() => import('./pages/public/PricingPage').then(m => ({ default: m.PricingPage })));
+const ClassesPage = lazy(() => import('./pages/public/ClassesPage').then(m => ({ default: m.ClassesPage })));
+const TrainersPage = lazy(() => import('./pages/public/TrainersPage').then(m => ({ default: m.TrainersPage })));
+const FacilitiesPage = lazy(() => import('./pages/public/FacilitiesPage').then(m => ({ default: m.FacilitiesPage })));
+const ContactPage = lazy(() => import('./pages/public/ContactPage').then(m => ({ default: m.ContactPage })));
+
+// Auth Pages (Lazy Loaded)
+const LoginPage = lazy(() => import('./pages/auth/LoginPage').then(m => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage').then(m => ({ default: m.RegisterPage })));
+
+// Dashboard Pages (Lazy Loaded)
+const AdminDashboard = lazy(() => import('./pages/dashboard/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const StaffDashboard = lazy(() => import('./pages/dashboard/StaffDashboard').then(m => ({ default: m.StaffDashboard })));
+const TrainerDashboard = lazy(() => import('./pages/dashboard/TrainerDashboard').then(m => ({ default: m.TrainerDashboard })));
+const MemberDashboard = lazy(() => import('./pages/dashboard/MemberDashboard').then(m => ({ default: m.MemberDashboard })));
+
+// Admin Management Pages (Lazy Loaded)
+const ManageMembersPage = lazy(() => import('./pages/dashboard/ManageMembersPage').then(m => ({ default: m.ManageMembersPage })));
+const ManagePlansPage = lazy(() => import('./pages/dashboard/ManagePlansPage').then(m => ({ default: m.ManagePlansPage })));
+const ManageClassesPage = lazy(() => import('./pages/dashboard/ManageClassesPage').then(m => ({ default: m.ManageClassesPage })));
+const ManagePaymentsPage = lazy(() => import('./pages/dashboard/ManagePaymentsPage').then(m => ({ default: m.ManagePaymentsPage })));
+
+const PageLoadingFallback: React.FC = () => (
+  <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center text-zinc-400 space-y-4">
+    <RefreshCw className="w-8 h-8 text-gold-400 animate-spin" />
+    <span className="text-xs font-mono tracking-widest uppercase">MEMUAT KONTEN KINETIC...</span>
+  </div>
+);
 
 export const App: React.FC = () => {
   return (
+    <Suspense fallback={<PageLoadingFallback />}>
     <Routes>
       {/* Public Pages */}
       <Route path="/" element={<HomePage />} />
@@ -106,6 +123,7 @@ export const App: React.FC = () => {
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   );
 };
 

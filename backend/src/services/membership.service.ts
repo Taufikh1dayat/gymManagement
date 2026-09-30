@@ -41,8 +41,14 @@ export class MembershipService {
   }
 
   // Membership Subscription Services
-  static async subscribe(input: SubscribeMembershipInput, actingMemberId?: string) {
-    const targetMemberId = input.memberId || actingMemberId;
+  static async subscribe(input: SubscribeMembershipInput, actingMemberId?: string, userRole?: string) {
+    let targetMemberId = actingMemberId;
+    if (userRole === 'ADMIN' || userRole === 'STAFF') {
+      targetMemberId = input.memberId || actingMemberId;
+    } else if (input.memberId && input.memberId !== actingMemberId) {
+      throw new AppError('Anda tidak memiliki izin untuk mendaftarkan membership untuk akun lain', 403);
+    }
+
     if (!targetMemberId) {
       throw new AppError('ID Member harus disediakan', 400);
     }

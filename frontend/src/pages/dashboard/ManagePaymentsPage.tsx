@@ -1,14 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, RefreshCw, CheckCircle2, AlertCircle, X, CreditCard, Search, Banknote } from 'lucide-react';
+import { Plus, RefreshCw, CheckCircle2, AlertCircle, X, CreditCard, Search, Banknote, Printer } from 'lucide-react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { Modal } from '../../components/common/Modal';
 import { GymService } from '../../services/gym.service';
+import { PaymentReceipt } from '../../components/common/PaymentReceipt';
+import { useReactToPrint } from 'react-to-print';
 
 export const ManagePaymentsPage: React.FC = () => {
     const [payments, setPayments] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+    // Receipt Print State
+    const [selectedPaymentForReceipt, setSelectedPaymentForReceipt] = useState<any | null>(null);
+    const [isReceiptModalOpen, setIsReceiptModalOpen] = useState(false);
+    const receiptRef = useRef<HTMLDivElement>(null);
+
+    const handlePrint = useReactToPrint({
+        contentRef: receiptRef,
+        documentTitle: selectedPaymentForReceipt ? `INVOICE-${selectedPaymentForReceipt.id.substring(0, 8).toUpperCase()}` : 'INVOICE',
+    });
 
     // Summary data
     const [currentMonthTransactions, setCurrentMonthTransactions] = useState(0);
@@ -264,19 +276,20 @@ export const ManagePaymentsPage: React.FC = () => {
                                     <th className="px-6 py-4 text-xs font-mono tracking-widest text-zinc-500 uppercase">Metode</th>
                                     <th className="px-6 py-4 text-xs font-mono tracking-widest text-zinc-500 uppercase">Status</th>
                                     <th className="px-6 py-4 text-xs font-mono tracking-widest text-zinc-500 uppercase">Tanggal</th>
+                                    <th className="px-6 py-4 text-xs font-mono tracking-widest text-zinc-500 uppercase text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-zinc-800/50">
                                 {isLoading ? (
                                     <tr>
-                                        <td colSpan={8} className="px-6 py-12 text-center text-zinc-500 font-mono">
+                                        <td colSpan={9} className="px-6 py-12 text-center text-zinc-500 font-mono">
                                             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-4 text-gold-400" />
                                             MEMUAT DATA...
                                         </td>
                                     </tr>
                                 ) : payments.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="px-6 py-12 text-center text-zinc-500 font-mono">
+                                        <td colSpan={9} className="px-6 py-12 text-center text-zinc-500 font-mono">
                                             BELUM ADA TRANSAKSI
                                         </td>
                                     </tr>
@@ -318,6 +331,19 @@ export const ManagePaymentsPage: React.FC = () => {
                                             </td>
                                             <td className="px-6 py-4 text-sm text-zinc-400">
                                                 {formatDate(p.createdAt)}
+                                            </td>
+                                            <td className="px-6 py-4 text-sm text-right">
+                                                <button
+                                                    onClick={() => {
+                                                        setSelectedPaymentForReceipt(p);
+                                                        setIsReceiptModalOpen(true);
+                                                    }}
+                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-gold-400 hover:text-gold-300 rounded text-xs font-semibold border border-zinc-700 hover:border-gold-400/40 transition-colors"
+                                                    title="Cetak Struk / Invoice"
+                                                >
+                                                    <Printer className="w-3.5 h-3.5" />
+                                                    <span>Struk</span>
+                                                </button>
                                             </td>
                                         </tr>
                                     ))
@@ -529,6 +555,42 @@ export const ManagePaymentsPage: React.FC = () => {
                                 )}
                             </div>
                         )}
+                    </div>
+                </Modal>
+
+                {/* Receipt Preview & Print Modal */}
+                <Modal
+                    isOpen={isReceiptModalOpen}
+                    onClose={() => setIsReceiptModalOpen(false)}
+                    title="CETAK STRUK PEMBAYARAN"
+                    subtitle="Tinjau dan cetak bukti pembayaran resmi atau simpan sebagai PDF."
+                    maxWidth="max-w-lg"
+                >
+                    <div className="space-y-6">
+                        <div className="bg-zinc-950 p-4 rounded-lg overflow-y-auto max-h-[60vh] border border-zinc-800">
+                            <PaymentReceipt
+                                ref={receiptRef}
+                                payment={selectedPaymentForReceipt}
+                            />
+                        </div>
+
+                        <div className="flex items-center justify-end gap-3 pt-2 border-t border-zinc-800">
+                            <button
+                                type="button"
+                                onClick={() => setIsReceiptModalOpen(false)}
+                                className="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded font-semibold text-sm transition"
+                            >
+                                Tutup
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handlePrint()}
+                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold-400 hover:bg-gold-300 text-zinc-950 rounded font-bold text-sm shadow transition"
+                            >
+                                <Printer className="w-4 h-4" />
+                                <span>Cetak / Simpan PDF</span>
+                            </button>
+                        </div>
                     </div>
                 </Modal>
             </div>

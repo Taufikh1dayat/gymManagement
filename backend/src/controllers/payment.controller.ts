@@ -6,7 +6,8 @@ export class PaymentController {
   static async create(req: Request, res: Response, next: NextFunction) {
     try {
       const actingMemberId = req.user?.memberId;
-      const payment = await PaymentService.createPayment(req.body, actingMemberId);
+      const userRole = req.user?.role;
+      const payment = await PaymentService.createPayment(req.body, actingMemberId, userRole);
       return successResponse(res, 'Pembayaran berhasil dicatat & diproses', payment, 201);
     } catch (error) {
       next(error);

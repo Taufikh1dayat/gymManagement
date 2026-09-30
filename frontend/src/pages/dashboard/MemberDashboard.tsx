@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { useAuth } from '../../contexts/AuthContext';
 import { GymService } from '../../services/gym.service';
-import { ArrowRight, CheckCircle, Flame, Calendar, X, RefreshCw } from 'lucide-react';
+import { ArrowRight, CheckCircle, Flame, Calendar, X, RefreshCw, QrCode } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 
 export const MemberDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -139,12 +140,24 @@ export const MemberDashboard: React.FC = () => {
             </div>
 
             {/* Scan ID & Masa Berlaku */}
-            <div className="my-8 py-5 border-y border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span className="text-xs text-zinc-400 block font-medium">Kode check-in</span>
-                <span className="font-mono text-2xl font-semibold text-white tracking-wider">
-                  {data?.member?.id ? `KNT-${data.member.id.substring(0, 8).toUpperCase()}` : 'KNT-9082-4112'}
-                </span>
+            <div className="my-8 py-5 border-y border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <div className="p-2.5 bg-white rounded-lg shadow-lg flex-shrink-0 flex items-center justify-center">
+                  <QRCodeSVG
+                    value={data?.member?.email || user?.email || 'MEMBER_UNREGISTERED'}
+                    size={72}
+                    level="M"
+                  />
+                </div>
+                <div>
+                  <span className="text-xs text-zinc-400 block font-medium flex items-center gap-1.5">
+                    <QrCode className="w-3.5 h-3.5 text-gold-400" /> QR Card & Kode Check-in
+                  </span>
+                  <span className="font-mono text-xl sm:text-2xl font-semibold text-white tracking-wider">
+                    {data?.member?.id ? `KNT-${data.member.id.substring(0, 8).toUpperCase()}` : 'KNT-9082-4112'}
+                  </span>
+                  <p className="text-[11px] text-zinc-400 mt-0.5">Tunjukkan QR ke resepsionis untuk akses masuk</p>
+                </div>
               </div>
 
               <div className="text-left sm:text-right space-y-1">

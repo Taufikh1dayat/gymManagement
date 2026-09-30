@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { TrainerService } from '../services/trainer.service';
 import { successResponse } from '../utils/response.util';
+import { AppError } from '../middlewares/error.middleware';
 
 export class TrainerController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -34,6 +35,11 @@ export class TrainerController {
   static async update(req: Request, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
+      const user = req.user;
+      if (user?.role === 'TRAINER' && user.trainerId !== id) {
+        throw new AppError('Anda tidak memiliki izin untuk mengubah profil trainer ini', 403);
+      }
+
       const updated = await TrainerService.updateTrainer(id, req.body);
       return successResponse(res, 'Profil trainer berhasil diperbarui', updated);
     } catch (error) {

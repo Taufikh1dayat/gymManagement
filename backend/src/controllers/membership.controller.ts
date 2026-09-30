@@ -55,7 +55,8 @@ export class MembershipController {
   static async subscribe(req: Request, res: Response, next: NextFunction) {
     try {
       const actingMemberId = req.user?.memberId;
-      const membership = await MembershipService.subscribe(req.body, actingMemberId);
+      const userRole = req.user?.role;
+      const membership = await MembershipService.subscribe(req.body, actingMemberId, userRole);
       return successResponse(res, 'Pendaftaran membership berhasil dibuat', membership, 201);
     } catch (error) {
       next(error);

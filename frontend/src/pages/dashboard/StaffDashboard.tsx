@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { GymService } from '../../services/gym.service';
-import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
+import { RefreshCw, CheckCircle2, AlertCircle, QrCode, Camera } from 'lucide-react';
+import { Modal } from '../../components/common/Modal';
+import { Html5QrcodeScanner } from 'html5-qrcode';
 
 const inputClass = 'bg-zinc-950 border border-zinc-700 px-3 py-2 text-sm text-white rounded focus:outline-none focus:border-gold-400';
 const buttonClass = 'px-4 py-2 bg-gold-400 hover:bg-gold-300 text-zinc-950 text-sm font-bold rounded disabled:opacity-50';
 
 export const StaffDashboard: React.FC = () => {
   const [memberIdQuery, setMemberIdQuery] = useState('');
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [attendances, setAttendances] = useState<any[]>([]);
   const [members, setMembers] = useState<any[]>([]);
@@ -42,22 +45,66 @@ export const StaffDashboard: React.FC = () => {
 
   useEffect(() => { loadAll(); }, []);
 
-  const handleCheckIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!memberIdQuery.trim()) return;
+  const processCheckIn = async (identifier: string) => {
+    if (!identifier.trim()) return;
     try {
       setLoading(true);
       setCheckInResult(null);
-      const res = await GymService.checkIn(memberIdQuery.trim());
-      setCheckInResult({ success: true, message: res.message || 'ABSENSI BERHASIL. AKSES MASUK DIIZINKAN.', member: res.data?.member });
+      const res = await GymService.checkIn(identifier.trim());
+      setCheckInResult({
+        success: true,
+        message: res.message || 'ABSENSI BERHASIL. AKSES MASUK DIIZINKAN.',
+        member: res.data?.member,
+      });
       setMemberIdQuery('');
       await loadAll();
     } catch (err: any) {
-      setCheckInResult({ success: false, message: err.response?.data?.message || 'Gagal memverifikasi member.' });
+      setCheckInResult({
+        success: false,
+        message: err.response?.data?.message || 'Gagal memverifikasi member.',
+      });
     } finally {
       setLoading(false);
     }
   };
+
+  const handleCheckIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await processCheckIn(memberIdQuery);
+  };
+
+  useEffect(() => {
+    if (!isScannerOpen) return;
+    let scanner: Html5QrcodeScanner | null = null;
+    const timer = setTimeout(() => {
+      try {
+        scanner = new Html5QrcodeScanner(
+          'qr-reader-container',
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          false
+        );
+        scanner.render(
+          (decodedText) => {
+            if (scanner) {
+              scanner.clear().catch(console.error);
+            }
+            setIsScannerOpen(false);
+            processCheckIn(decodedText);
+          },
+          () => {}
+        );
+      } catch (e) {
+        console.error('Failed to init scanner', e);
+      }
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      if (scanner) {
+        scanner.clear().catch(console.error);
+      }
+    };
+  }, [isScannerOpen]);
 
   const save = async (fn: () => Promise<any>, ok: string) => {
     try {
@@ -84,7 +131,21 @@ export const StaffDashboard: React.FC = () => {
         {message && <div className="p-3 rounded border border-gold-400/40 bg-gold-400/10 text-gold-300 text-sm">{message}</div>}
 
         <div className="border border-gold-400 rounded-lg p-8 bg-zinc-900 space-y-6">
-          <h2 className="font-heading text-2xl font-semibold text-white">Check-in Kehadiran Member</h2>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-heading text-2xl font-semibold text-white">Check-in Kehadiran Member</h2>
+              <p className="text-xs text-zinc-400 mt-1">Verifikasi kartu akses melalui input manual atau kamera pemindai QR</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsScannerOpen(true)}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-gold-400 border border-gold-400/40 rounded font-semibold text-sm transition"
+            >
+              <Camera className="w-4 h-4" />
+              <span>Buka Kamera Scanner QR</span>
+            </button>
+          </div>
+
           <form onSubmit={handleCheckIn} className="flex flex-col sm:flex-row gap-4">
             <input className={`${inputClass} flex-1`} required value={memberIdQuery} onChange={(e) => setMemberIdQuery(e.target.value)} placeholder="Email atau UUID member" />
             <button className={buttonClass} disabled={loading}>{loading ? 'Memvalidasi...' : 'Verifikasi Masuk'}</button>
@@ -120,6 +181,21 @@ export const StaffDashboard: React.FC = () => {
           <div className="flex flex-col sm:flex-row justify-between gap-3"><h3 className="font-heading text-2xl font-semibold text-white">Riwayat Absensi</h3><div className="flex gap-2"><input className={inputClass} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama/email"/><input className={inputClass} type="date" value={date} onChange={(e) => setDate(e.target.value)}/><button className={buttonClass} onClick={loadAll}><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`}/></button></div></div>
           <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="border-b border-zinc-800 text-zinc-400"><tr><th className="pb-3">Waktu</th><th className="pb-3">Nama Member</th><th className="pb-3">Email</th><th className="pb-3">Catatan</th></tr></thead><tbody className="divide-y divide-zinc-800 text-zinc-300">{attendances.map((a) => <tr key={a.id}><td className="py-3">{new Date(a.checkInTime).toLocaleString('id-ID')}</td><td className="py-3 font-semibold text-white">{a.member?.fullName}</td><td>{a.member?.user?.email}</td><td>{a.notes}</td></tr>)}</tbody></table></div>
         </section>
+
+        {/* QR Scanner Modal */}
+        <Modal
+          isOpen={isScannerOpen}
+          onClose={() => setIsScannerOpen(false)}
+          title="SCANNER QR CODE MEMBER"
+          subtitle="Arahkan kartu QR code member ke kamera web/laptop untuk check-in instan."
+        >
+          <div className="space-y-4">
+            <div id="qr-reader-container" className="bg-black rounded-lg overflow-hidden border border-zinc-700 min-h-[260px] flex items-center justify-center text-zinc-400 text-xs" />
+            <p className="text-xs text-center text-zinc-400">
+              Pastikan Anda mengizinkan akses kamera pada peramban web (browser).
+            </p>
+          </div>
+        </Modal>
       </div>
     </DashboardLayout>
   );

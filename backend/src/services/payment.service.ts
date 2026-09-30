@@ -4,7 +4,7 @@ import { AppError } from '../middlewares/error.middleware';
 import { PaymentStatus, MembershipStatus } from '@prisma/client';
 
 export class PaymentService {
-  static async createPayment(input: CreatePaymentInput, actingMemberId?: string) {
+  static async createPayment(input: CreatePaymentInput, actingMemberId?: string, userRole?: string) {
     const membership = await prisma.membership.findUnique({
       where: { id: input.membershipId },
       include: { plan: true },
@@ -14,7 +14,23 @@ export class PaymentService {
       throw new AppError('Membership tidak ditemukan', 404);
     }
 
-    const memberId = input.memberId || actingMemberId || membership.memberId;
+    let memberId = input.memberId || actingMemberId || membership.memberId;
+
+    // Security Authorization & Price Validation
+    if (userRole === 'MEMBER') {
+      if (!actingMemberId || membership.memberId !== actingMemberId) {
+        throw new AppError('Anda tidak memiliki izin untuk membayar membership akun lain', 403);
+      }
+      memberId = actingMemberId;
+
+      // Prevent price tampering: amount must match plan price exactly
+      if (Number(input.amount) !== Number(membership.plan.price)) {
+        throw new AppError(
+          `Jumlah pembayaran harus tepat sama dengan harga paket (${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(Number(membership.plan.price))})`,
+          400
+        );
+      }
+    }
 
     const isPaid = input.status === PaymentStatus.PAID;
 

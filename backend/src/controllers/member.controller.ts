@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { MemberService } from '../services/member.service';
 import { successResponse } from '../utils/response.util';
+import { AppError } from '../middlewares/error.middleware';
 
 export class MemberController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -19,6 +20,11 @@ export class MemberController {
   static async getById(req: Request, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
+      const user = req.user;
+      if (user?.role === 'MEMBER' && user.memberId !== id) {
+        throw new AppError('Anda tidak memiliki izin untuk mengakses data profil ini', 403);
+      }
+
       const member = await MemberService.getMemberById(id);
       return successResponse(res, 'Detail member berhasil diambil', member);
     } catch (error) {
@@ -38,6 +44,11 @@ export class MemberController {
   static async update(req: Request, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
+      const user = req.user;
+      if (user?.role === 'MEMBER' && user.memberId !== id) {
+        throw new AppError('Anda tidak memiliki izin untuk mengubah data profil ini', 403);
+      }
+
       const updated = await MemberService.updateMember(id, req.body);
       return successResponse(res, 'Profil member berhasil diperbarui', updated);
     } catch (error) {

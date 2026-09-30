@@ -16,31 +16,20 @@ export class AuthService {
     }
 
     const hashedPassword = await hashPassword(input.password);
-    const role = input.role || Role.MEMBER;
 
     const user = await prisma.user.create({
       data: {
         email: input.email,
         password: hashedPassword,
-        role,
-        ...(role === Role.MEMBER && {
-          member: {
-            create: {
-              fullName: input.fullName,
-              phone: input.phone,
-              address: input.address,
-              emergencyContact: input.emergencyContact,
-            },
+        role: Role.MEMBER,
+        member: {
+          create: {
+            fullName: input.fullName,
+            phone: input.phone,
+            address: input.address,
+            emergencyContact: input.emergencyContact,
           },
-        }),
-        ...(role === Role.TRAINER && {
-          trainer: {
-            create: {
-              fullName: input.fullName,
-              phone: input.phone,
-            },
-          },
-        }),
+        },
       },
       include: {
         member: true,
