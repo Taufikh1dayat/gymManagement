@@ -163,7 +163,7 @@ export const Navbar: React.FC = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-zinc-950 border-b border-zinc-800 px-6 py-6 space-y-4 overflow-hidden"
+              className="lg:hidden bg-zinc-950 border-b border-zinc-800 px-6 py-6 space-y-4 overflow-y-auto max-h-[calc(100vh-5rem)]"
             >
               <div className="space-y-2">
                 {navLinks.map((item) => (

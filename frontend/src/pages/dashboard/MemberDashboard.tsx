@@ -18,8 +18,12 @@ export const MemberDashboard: React.FC = () => {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const res = await GymService.getMemberDashboard();
+      const [res, plansRes] = await Promise.all([
+        GymService.getMemberDashboard(),
+        GymService.getMembershipPlans(true),
+      ]);
       setData(res);
+      setPlans(Array.isArray(plansRes) ? plansRes : []);
     } catch (err: any) {
       console.error('Failed to load member dashboard stats:', err);
     } finally {
@@ -114,13 +118,13 @@ export const MemberDashboard: React.FC = () => {
         {/* TOP ROW: KARTU DIGITAL & STATS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Kartu Member Digital */}
-          <div className="lg:col-span-7 border border-gold-400 rounded-lg p-8 bg-zinc-900 flex flex-col justify-between relative">
-            <div className="flex justify-between items-start">
+          <div className="lg:col-span-7 border border-gold-400 rounded-lg p-5 sm:p-8 bg-zinc-900 flex flex-col justify-between relative">
+            <div className="flex flex-wrap justify-between items-start gap-3">
               <div>
                 <span className="text-xs font-semibold text-gold-400 uppercase tracking-wider block">
                   Kartu akses
                 </span>
-                <h2 className="font-heading text-3xl font-semibold text-white mt-1">
+                <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white mt-1">
                   {membership ? membership.planName : 'Belum Ada Paket Aktif'}
                 </h2>
                 <p className="text-sm text-zinc-300 mt-1">
@@ -175,7 +179,7 @@ export const MemberDashboard: React.FC = () => {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
-              <span className="text-zinc-300">
+              <span className="text-zinc-300 break-all">
                 Email: <strong className="text-white">{data?.member?.email || user?.email}</strong>
               </span>
 

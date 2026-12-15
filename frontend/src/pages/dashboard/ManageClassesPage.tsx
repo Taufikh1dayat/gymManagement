@@ -220,7 +220,7 @@ export const ManageClassesPage: React.FC = () => {
         {/* Tab Content */}
         <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
           
-          <div className="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50">
+          <div className="p-4 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-900/50">
             <h2 className="font-heading font-bold text-white text-lg">
               {activeTab === 'classes' ? 'Daftar Program Kelas' : 'Daftar Jadwal Kelas'}
             </h2>
